@@ -3,6 +3,12 @@
 Project law is `CLAUDE.md`. Read it first. This file is the map and the
 commands.
 
+The coding contract is `.agent/coding-directives.json`: minimalism, assumption
+halt, surgical edits, TDD, premium interaction, visual stability, each with a
+`project_note` for this stack. The skills catalog is `.agent/master-skills.json`
+(v1.3.0, 60 skills), flagged `applies_to_project`: `yes` (23), `on-request` (19),
+`n-a-this-stack` (18). Install and routing protocol: `.agent/agent-pack.json`.
+
 ## Commands
 
     cd pwa && node tests/suite.js     the whole suite, one command

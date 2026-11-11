@@ -2,7 +2,7 @@
   "master_skill_compilation": {
     "version": "1.3.0",
     "total_skills": 60,
-    "generated_for": "Zero-Lag",
+    "generated_for": "Bequest",
     "global_instructions": [
       "Always be concise and use technical jargon.",
       "Always use the `brainstorming` skill before any coding task.",
@@ -25,7 +25,7 @@
             "Key Tools: Use heap snapshots, allocation timelines, and garbage collection logs to trace leaks."
           ],
           "applies_to_project": "on-request",
-          "project_note": "RN/Hermes leaks are real but no profiler harness is wired; ask before adding one."
+          "project_note": "Year-tick listeners and WebAudio nodes in pwa/sound.js can leak across restarts; no profiler harness is wired. Ask before adding one."
         },
         {
           "name": "docs-update-from-diff",
@@ -36,7 +36,7 @@
             "Rule: Documentation must be updated in the same PR as the code change it describes."
           ],
           "applies_to_project": "yes",
-          "project_note": "Docs live beside code here; keep them in the same commit."
+          "project_note": "MECHANICS.md, CONTENT.md and DECISIONS.md must move with the module change, in the same commit."
         },
         {
           "name": "codegraph",
@@ -47,7 +47,7 @@
             "Use Case: Essential for onboarding to new codebases or planning large-scale refactors."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Useful before a large refactor; no graph tooling installed."
+          "project_note": "The FILES list in pwa/tests/suite.js is the real dependency map. A generated graph helps before a large refactor; recommend it first."
         },
         {
           "name": "feat-dev",
@@ -58,7 +58,7 @@
             "Rule: Always follow the project's existing architectural patterns and coding standards."
           ],
           "applies_to_project": "yes",
-          "project_note": "Follow brainstorming -> writing-plans -> TDD first."
+          "project_note": "New module means five registrations: build.py, tests/suite.js FILES, research/audit.js, research/compare.js, research/final-audit.js."
         },
         {
           "name": "agent-reproduce-feature",
@@ -68,8 +68,8 @@
             "Workflow: Define the reproduction steps -> Configure the agent -> Execute the steps -> Capture logs and screenshots.",
             "Rule: The agent must provide verifiable evidence (logs, screenshots) that the issue was reproduced."
           ],
-          "applies_to_project": "on-request",
-          "project_note": ".audit/e2e*.py already reproduces most flows."
+          "applies_to_project": "yes",
+          "project_note": "Reproduce with node pwa/tests/suite.js or the served PWA. Paste the failing assertion as the evidence."
         },
         {
           "name": "e2e-testing",
@@ -79,8 +79,8 @@
             "Workflow: Identify critical user flows -> Write E2E test scripts -> Run tests in a realistic environment -> Report failures.",
             "Key Tools: Use frameworks like Playwright, Cypress, or Selenium depending on the project stack."
           ],
-          "applies_to_project": "yes",
-          "project_note": "Existing harness: .audit/e2e.py, e2e_auth.py, sync/."
+          "applies_to_project": "on-request",
+          "project_note": "No Playwright, Cypress or Selenium here. A browser harness is new tooling at budget zero, so recommend and wait."
         },
         {
           "name": "bugfix",
@@ -91,7 +91,7 @@
             "Rule: Never fix a bug without adding a test that proves the bug is gone."
           ],
           "applies_to_project": "yes",
-          "project_note": "Primary path for phone bugs, after systematic-debugging."
+          "project_note": "Reproduce, root-cause, fix, add the regression to pwa/tests/suite.js, then three consecutive clean runs."
         },
         {
           "name": "docs-audit-and-refresh",
@@ -101,8 +101,8 @@
             "Workflow: Audit current docs -> Identify outdated or missing info -> Rewrite and update content -> Verify against the current codebase.",
             "Rule: Documentation should be clear, concise, and easy for new users to follow."
           ],
-          "applies_to_project": "yes",
-          "project_note": "SECURITY.md, PRIVACY.md, TERMS.md drift as the app changes."
+          "applies_to_project": "on-request",
+          "project_note": "ROADMAP.md, PLAN.md and the legal pages drift. Worth a pass, not routine."
         },
         {
           "name": "prepare-pr",
@@ -112,8 +112,8 @@
             "Workflow: Clean up commits -> Write a clear PR description -> Ensure all tests pass -> Request review.",
             "Rule: The PR description must explain the 'why' and 'how' of the changes, not just the 'what'."
           ],
-          "applies_to_project": "yes",
-          "project_note": "Applies to any branch work."
+          "applies_to_project": "on-request",
+          "project_note": "Work lands on main. Use when a review pass is actually wanted."
         },
         {
           "name": "create-issue",
@@ -123,8 +123,8 @@
             "Workflow: Define the issue type -> Provide clear reproduction steps or requirements -> Add relevant labels and context.",
             "Rule: Issues must be specific, reproducible (for bugs), and clearly scoped."
           ],
-          "applies_to_project": "yes",
-          "project_note": "Applies to the GitHub repo."
+          "applies_to_project": "on-request",
+          "project_note": "Useful for a roadmap item, not part of the normal loop."
         },
         {
           "name": "agent-reproduce-align",
@@ -134,8 +134,8 @@
             "Workflow: Define expected behavior -> Run agent reproduction -> Compare actual vs. expected -> Adjust agent configuration if needed.",
             "Rule: The agent's output must be validated against the project's specifications."
           ],
-          "applies_to_project": "on-request",
-          "project_note": "Only when an agent repro disagrees with the report."
+          "applies_to_project": "yes",
+          "project_note": "Compare against MECHANICS.md and the impossible-state hunt in research/audit.js, never against a guess."
         },
         {
           "name": "openwork-desktop-sync",
@@ -146,7 +146,7 @@
             "Rule: Use commit-by-commit path migration, not subtree split or tree overwrite. Preserve target-owned overlay files like README.md."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "qwen-code/OpenWork specific. Zero-Lag has no desktop package."
+          "project_note": "No qwen-code or openwork checkout in this project."
         },
         {
           "name": "structured-debugging",
@@ -157,7 +157,7 @@
             "Failure Modes to Avoid: Jumping to fixes without evidence, blaming external systems, inspecting code paths but not data, reframing user reports."
           ],
           "applies_to_project": "yes",
-          "project_note": "Escalation path for flaky or hard bugs."
+          "project_note": "Hypothesis, instrumentation, observe, document. Use for rare life-event chains and save-state corruption."
         },
         {
           "name": "systematic-debugging",
@@ -168,7 +168,7 @@
             "3-Strike Rule: If 3 fixes have failed, STOP. Do not attempt a 4th fix. Question the architecture instead."
           ],
           "applies_to_project": "yes",
-          "project_note": "First pass on every bug. Root cause before fixes."
+          "project_note": "Root cause before any fix. Three failed fixes means stop and question the architecture, not attempt a fourth."
         },
         {
           "name": "test-driven-development",
@@ -179,7 +179,7 @@
             "Anti-patterns: Writing tests after code, rationalizing skipping TDD for 'simple' tasks, or testing mocks instead of real behavior."
           ],
           "applies_to_project": "yes",
-          "project_note": "Required before implementation code. Mutant-kill rule in CLAUDE.md."
+          "project_note": "Add the failing case to pwa/tests/suite.js first, watch it fail, then write the minimal fix."
         },
         {
           "name": "design-an-interface",
@@ -190,7 +190,7 @@
             "Evaluation: Focus on interface simplicity, depth (small interface hiding complexity), and ease of correct use."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Worth it for a new module boundary, not a screen tweak."
+          "project_note": "No subagent runtime here. Run the variants sequentially in a throwaway page if a module interface is genuinely contested."
         },
         {
           "name": "prototype",
@@ -200,8 +200,8 @@
             "Branches: Logic/State (terminal app for state machines) or UI (multiple UI variations switchable via URL).",
             "Rules: Mark as throwaway, run with one command, default to in-memory state, skip polish, and capture the final answer/verdict durably."
           ],
-          "applies_to_project": "on-request",
-          "project_note": "Throwaway only. Never leave prototype code in src/."
+          "applies_to_project": "yes",
+          "project_note": "Throwaway page outside the build.py module list and outside tests/suite.js FILES, so it can never ship in dist/."
         },
         {
           "name": "vercel-security-audit",
@@ -212,8 +212,8 @@
             "Workflow: 1. SAST (Server Actions, Auth Guards, IDOR) -> 2. Dependency Scanning -> 3. DAST (Headers, Middleware, XSS).",
             "Vercel Specifics: Enforce Middleware for auth/rate-limiting, use next/image, and isolate server-side env vars."
           ],
-          "applies_to_project": "yes",
-          "project_note": "backend/ deploys to Vercel. Pairs with .audit/security.cjs."
+          "applies_to_project": "n-a-this-stack",
+          "project_note": "No Vercel, no Next.js and no backend at all. The APK ships static files only."
         }
       ],
       "design_and_frontend": [
@@ -226,7 +226,7 @@
             "Workflow: Work incrementally (max 10 operations per call). Build top-down with placeholders. Always return created/mutated node IDs."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "No Figma MCP and no Figma file. Budget zero."
+          "project_note": "No Figma tool or MCP endpoint in this environment."
         },
         {
           "name": "redesign-existing-projects",
@@ -237,7 +237,7 @@
             "Fix Priority: 1. Font swap -> 2. Color cleanup -> 3. Hover/active states -> 4. Layout/spacing -> 5. Replace generic components."
           ],
           "applies_to_project": "yes",
-          "project_note": "Anti-slop pass on existing screens. Obey DESIGN.md tokens."
+          "project_note": "pwa/style.css is the source. Fix it there, then rebuild so the three HTML mirrors inherit the change."
         },
         {
           "name": "sleek-design-mobile-apps",
@@ -248,7 +248,7 @@
             "Constraints: Enforce one active run per project. Use idempotency-key headers for safe retries."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "External hosted service. Budget zero."
+          "project_note": "No Sleek project, API or credentials."
         },
         {
           "name": "design-taste-frontend",
@@ -259,7 +259,7 @@
             "Pre-Flight Check: A strict ~50 point matrix that must be passed before outputting any code."
           ],
           "applies_to_project": "yes",
-          "project_note": "Public waitlist/download pages. Preferred over Tailwind."
+          "project_note": "PLAY_LISTING.md and any public landing page. Preferred over Tailwind. The dash ban covers in-game event copy too."
         },
         {
           "name": "extract-design-system",
@@ -270,7 +270,7 @@
             "Outputs: raw.json, normalized.json, tokens.json, and tokens.css."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "DESIGN.md already locks the palette. Do not re-derive tokens."
+          "project_note": "No token pipeline and no bundler. pwa/style.css is hand-authored and budget zero forbids new tooling."
         },
         {
           "name": "tailwind-design-system",
@@ -281,7 +281,7 @@
             "Dark Mode: Implement via @custom-variant dark and .dark class overrides."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "React Native uses StyleSheet, not Tailwind. AGENTS.md forbids it here."
+          "project_note": "No Tailwind, no React, no build step beyond build.py inlining. Plain CSS."
         },
         {
           "name": "ui-ux-pro-max",
@@ -291,8 +291,8 @@
             "Workflow: Analyze requirements -> Run Python script to generate design system -> Supplement with domain searches -> Apply stack guidelines.",
             "Checklist: Ensure SVG icons (no emojis), cursor-pointer on clickables, and Light/Dark mode parity."
           ],
-          "applies_to_project": "yes",
-          "project_note": "Accessibility-first hierarchy matches the a11y gate."
+          "applies_to_project": "on-request",
+          "project_note": "Apply the guidelines by hand, the generator script is not in this repo. pwa/a11y.js already carries the accessibility pass."
         },
         {
           "name": "ux-writing",
@@ -303,7 +303,7 @@
             "Tone: Maintain a consistent voice but adapt tone to context (celebratory for success, calm for errors)."
           ],
           "applies_to_project": "yes",
-          "project_note": "All in-app copy, errors, and empty states."
+          "project_note": "Life-event copy, popups, empty states and the eulogy voice in pwa/eulogy.js."
         },
         {
           "name": "vibe-coding",
@@ -314,7 +314,7 @@
             "Limits: Great for MVPs and internal tools, but production-grade systems still require professional engineering review."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Zero-Lag is past prototype. Production paths need review."
+          "project_note": "Fine for a throwaway mechanic probe. The shipped sim still answers to the suite and the content rules."
         }
       ],
       "product_and_marketing": [
@@ -327,7 +327,7 @@
             "Mistakes: Pricing as an afterthought, hard paywalls, and racing to the bottom on price."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Free/VIP tiers exist. Revisit only when the user asks."
+          "project_note": "No monetisation is defined yet and the sim is grounded, not a store. Only on an explicit request."
         },
         {
           "name": "page-cro",
@@ -337,8 +337,8 @@
             "Output: Categorize recommendations into Quick Wins, High-Impact Changes, Test Ideas, and Copy Alternatives.",
             "Context: Always check for existing product marketing files before asking for background info."
           ],
-          "applies_to_project": "on-request",
-          "project_note": "Applies to the waitlist and download pages."
+          "applies_to_project": "yes",
+          "project_note": "PLAY_LISTING.md and any download page."
         },
         {
           "name": "ad-creative",
@@ -348,8 +348,8 @@
             "Platform Specs: Strictly adhere to character limits (e.g., Google RSA headlines = 30 chars). Flag and trim overages.",
             "Process: Define 3-5 angles -> Generate variations -> Validate specs -> Organize for upload (CSV or Static Batch)."
           ],
-          "applies_to_project": "n-a-this-stack",
-          "project_note": "Budget zero. No paid ad spend."
+          "applies_to_project": "on-request",
+          "project_note": "Budget zero means no paid spend by default. Only on an explicit request."
         },
         {
           "name": "marketing-psychology",
@@ -360,7 +360,7 @@
             "Ethics: Use psychological triggers honestly and transparently; avoid dark patterns."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Ethical framing only. Dark patterns are banned by the quality bar."
+          "project_note": "Never apply a dark pattern to a life sim about death, money and probate."
         },
         {
           "name": "marketing-ideas",
@@ -371,7 +371,7 @@
             "Output: Provide Idea Name, Why it fits, How to start, Expected outcome, and Resources needed."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Free-tier tactics only."
+          "project_note": "Organic and free tactics only at budget zero."
         },
         {
           "name": "social",
@@ -382,7 +382,7 @@
             "Short-Form Video: The 3-Second Rule (Visual + Verbal + Text overlay simultaneously). Mandatory captions (max 2 lines on screen)."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Only when the user asks for launch content."
+          "project_note": "Life-story clips and devlog posts, only when asked."
         },
         {
           "name": "ads",
@@ -390,10 +390,10 @@
           "key_rules_summary": [
             "Structure: Use strict account hierarchy and naming conventions. Scale budgets by 20-30% increments to avoid disrupting algorithm learning.",
             "Targeting: Build lookalikes on high-LTV customers. Always exclude existing customers and recent converters.",
-            "Google RSA Spec: MUST output exactly 15 headlines (\u226430 chars) and 4 descriptions (\u226490 chars) with character counts printed."
+            "Google RSA Spec: MUST output exactly 15 headlines (≤30 chars) and 4 descriptions (≤90 chars) with character counts printed."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "Budget zero. No paid ad accounts."
+          "project_note": "Paid acquisition is out at budget zero."
         },
         {
           "name": "copywriting",
@@ -404,7 +404,7 @@
             "CTAs: Avoid 'Submit' or 'Sign Up'. Use [Action Verb] + [What They Get] (e.g., 'Get the Complete Checklist')."
           ],
           "applies_to_project": "yes",
-          "project_note": "Landing, waitlist, and store copy."
+          "project_note": "PLAY_LISTING.md, README and in-game copy. Clarity over cleverness, no dashes."
         },
         {
           "name": "internal-comms",
@@ -414,7 +414,7 @@
             "Best Practices: Lead with the key message, optimize for scanability, be concise, and always include clear next steps."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "Single-maintainer project. No internal audience."
+          "project_note": "Solo project, no company formats or distribution list."
         }
       ],
       "workflow_process_and_meta": [
@@ -426,7 +426,7 @@
             "Workflow: Identify the configuration need -> Apply the setting -> Verify the agent's behavior matches the new configuration."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "Claw agent is not used in this repo."
+          "project_note": "No Claw agent in this project."
         },
         {
           "name": "handoff",
@@ -436,7 +436,7 @@
             "Rules: Save to the OS temporary directory. Include a 'suggested skills' section. Reference artifacts by path. Redact sensitive info."
           ],
           "applies_to_project": "yes",
-          "project_note": "Redact secrets. Reference artifacts by path."
+          "project_note": "Write the handoff into research/ so it survives the session. Reference paths, redact secrets."
         },
         {
           "name": "just-scrape",
@@ -447,7 +447,7 @@
             "Security: Never inline API keys. Use environment variables."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "ScrapeGraph is a paid external API. Budget zero."
+          "project_note": "No ScrapeGraph CLI or API key, and budget zero."
         },
         {
           "name": "research",
@@ -457,8 +457,8 @@
             "Rules: Strictly use primary sources (official docs, source code). Output a single Markdown file with explicit citations.",
             "Placement: Save according to repo conventions or in a sensible default location."
           ],
-          "applies_to_project": "on-request",
-          "project_note": "Primary sources only. Expo/Firebase/Vercel docs."
+          "applies_to_project": "yes",
+          "project_note": "Primary sources only. research/ already holds the competitor models and SIBLING-AUDIT.md; cite into it."
         },
         {
           "name": "brainstorming",
@@ -469,7 +469,7 @@
             "Transition: The ONLY skill invoked after brainstorming is writing-plans."
           ],
           "applies_to_project": "yes",
-          "project_note": "Gate for new features. Questionnaire, not an essay."
+          "project_note": "Design gate before any new system. Two or three approaches, then explicit approval, then a plan."
         },
         {
           "name": "writing-plans",
@@ -480,7 +480,7 @@
             "Handoff: Offer the user a choice between Subagent-Driven Development or Inline Execution."
           ],
           "applies_to_project": "yes",
-          "project_note": "Only skill invoked after brainstorming."
+          "project_note": "Steps at two to five minute granularity, each ending in a real command, finishing at three clean suite runs."
         },
         {
           "name": "agent-browser",
@@ -490,8 +490,8 @@
             "Mechanics: Interact with pages using accessibility-tree snapshots and compact @eN element references.",
             "Observability: Includes an independent dashboard on port 4848 to monitor session tabs and traffic."
           ],
-          "applies_to_project": "on-request",
-          "project_note": ".audit already drives Playwright/CDP for e2e."
+          "applies_to_project": "n-a-this-stack",
+          "project_note": "No agent-browser CLI installed. Use the node suite and npm run serve for manual checks."
         },
         {
           "name": "using-superpowers",
@@ -502,7 +502,7 @@
             "Order: Invoke Process skills (brainstorming, debugging) before Implementation skills."
           ],
           "applies_to_project": "yes",
-          "project_note": "Process skills before implementation skills."
+          "project_note": "Routing meta-rule only. CLAUDE.md still outranks every skill."
         },
         {
           "name": "requesting-code-review",
@@ -513,7 +513,7 @@
             "Feedback: Fix Critical immediately, Important before proceeding, note Minor. Push back with technical reasoning if wrong."
           ],
           "applies_to_project": "on-request",
-          "project_note": "No second human. Use a reviewer subagent when available."
+          "project_note": "No reviewer subagent here. Do a self-review pass against the diff before pushing."
         },
         {
           "name": "subagent-driven-development",
@@ -523,8 +523,8 @@
             "Continuous Execution: Do not pause to check in with the user between tasks unless BLOCKED.",
             "Red Flags: Never skip reviews, start on main without consent, or dispatch multiple implementers in parallel."
           ],
-          "applies_to_project": "on-request",
-          "project_note": "Only when the platform supports subagents."
+          "applies_to_project": "n-a-this-stack",
+          "project_note": "No subagent dispatch in this environment. Execute inline, one task at a time."
         },
         {
           "name": "executing-plans",
@@ -535,7 +535,7 @@
             "Preference: Suggest using subagent-driven-development if the platform supports subagents."
           ],
           "applies_to_project": "yes",
-          "project_note": "Follow the written plan exactly. Stop when blocked."
+          "project_note": "Follow the written plan exactly. Stop and ask on a gap rather than guessing."
         },
         {
           "name": "verification-before-completion",
@@ -546,7 +546,7 @@
             "Red Flags: Never use 'should', 'probably', or express satisfaction before running verification."
           ],
           "applies_to_project": "yes",
-          "project_note": "npm run test:all before any done claim. Non-negotiable."
+          "project_note": "Three consecutive clean runs of node pwa/tests/suite.js, rebuild all three HTML artifacts, name what stayed unverified."
         },
         {
           "name": "receiving-code-review",
@@ -556,8 +556,8 @@
             "Unclear Feedback: If ANY item is unclear, STOP and ask for clarification before implementing anything.",
             "YAGNI Check: If a reviewer suggests 'implementing properly', grep the codebase first. If unused, suggest removing it."
           ],
-          "applies_to_project": "on-request",
-          "project_note": "No performative agreement. State the fix."
+          "applies_to_project": "yes",
+          "project_note": "No performative agreement. State the fix or ask. Grep before implementing anything speculative."
         },
         {
           "name": "dispatching-parallel-agents",
@@ -567,8 +567,8 @@
             "Pattern: Identify domains -> Create focused tasks (specific scope, clear goal, constraints) -> Dispatch in parallel -> Review/Integrate.",
             "When NOT to Use: If failures are related, require full system context, or share state."
           ],
-          "applies_to_project": "on-request",
-          "project_note": "Only for genuinely independent failures."
+          "applies_to_project": "n-a-this-stack",
+          "project_note": "No subagent runtime. Independent tool calls can run in parallel, agents cannot."
         },
         {
           "name": "writing-skills",
@@ -578,8 +578,8 @@
             "Cycle: RED (baseline pressure test) -> GREEN (write minimal skill) -> REFACTOR (build rationalization table and red flags list).",
             "CSO Rule: Description MUST start with 'Use when...' and ONLY describe triggers. NEVER summarize the workflow in the description."
           ],
-          "applies_to_project": "on-request",
-          "project_note": "Only when editing .agent/master-skills.json itself."
+          "applies_to_project": "yes",
+          "project_note": "Applies when editing .agent/*.json or the rule files. Re-run the catalog integrity check afterwards."
         },
         {
           "name": "grill-me",
@@ -590,7 +590,7 @@
             "Codebase First: If the answer can be found by exploring the codebase, explore it instead of asking."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Good before a large feature. Explore the codebase first."
+          "project_note": "One question at a time with a recommended answer. Explore pwa/ and research/ first."
         },
         {
           "name": "desktop-pet",
@@ -601,7 +601,7 @@
             "Constraint: Must be lightweight and not consume excessive system resources."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "Unrelated to Zero-Lag."
+          "project_note": "Unrelated product."
         },
         {
           "name": "arena-ai-agents",
@@ -613,7 +613,7 @@
             "Output: Generate an Agent Evaluation Report with Leaderboard Scores and Optimization Recommendations."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "Zero-Lag is not an agent-evaluation project."
+          "project_note": "No Arena.ai access or evaluation harness."
         }
       ],
       "documents_and_data": [
@@ -626,7 +626,7 @@
             "Editing: Unpack to XML -> Edit XML directly (use smart quote entities) -> Pack and validate. Do not write Python scripts for edits."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Only if the user asks for a Word deliverable."
+          "project_note": "Only for a legal or publisher document. docx-js is not installed."
         },
         {
           "name": "pdf",
@@ -637,7 +637,7 @@
             "OCR: Use pdf2image + pytesseract for scanned documents."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Only if the user asks for a PDF deliverable."
+          "project_note": "pypdf and reportlab are not installed. Install only if a PDF is actually requested."
         },
         {
           "name": "xlsx",
@@ -648,7 +648,7 @@
             "Financial Models: Blue text for inputs, Black for formulas. Format zeros as dashes, use parentheses for negatives."
           ],
           "applies_to_project": "on-request",
-          "project_note": "Only if the user asks for a spreadsheet deliverable."
+          "project_note": "Balance and probability tables live in pwa/data.js. No LibreOffice here, so the recalculation rule cannot run."
         },
         {
           "name": "notion-research-documentation",
@@ -659,7 +659,7 @@
             "Best Practice: Prefer direct quotes for critical facts and flag any information gaps or contradictions."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "No Notion workspace connected."
+          "project_note": "No Notion workspace or token."
         }
       ],
       "career": [
@@ -672,7 +672,7 @@
             "Output: Deliver an ATS COMPATIBILITY REPORT with Overall Score, Missing Keywords, and exact Before/After text recommendations."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "Not a Zero-Lag task."
+          "project_note": "Unrelated to this repo."
         },
         {
           "name": "interview-prep-generator",
@@ -683,7 +683,7 @@
             "Deliverables: Role Analysis, Predicted Questions mapped to stories, 'Tell Me About Yourself' pitch, and strategic questions to ask."
           ],
           "applies_to_project": "n-a-this-stack",
-          "project_note": "Not a Zero-Lag task."
+          "project_note": "Unrelated to this repo."
         }
       ]
     },
@@ -691,19 +691,20 @@
       "applies_to_project_legend": {
         "yes": "Use whenever the trigger fits. No permission needed.",
         "on-request": "Fits the stack but is not routine. Do not invoke silently. When the trigger fits, recommend it in the questionnaire with reasoning, and wait for yes. Do not wait for the user to name the skill.",
-        "n-a-this-stack": "Cannot run on Expo + Vercel Hobby at budget zero, or is unrelated to Zero-Lag. Do not invoke."
+        "n-a-this-stack": "Cannot run on a framework-free PWA inlined by build.py plus Capacitor Android, with no backend, at budget zero, or is unrelated to Bequest. Do not invoke."
       },
       "counts": {
-        "on-request": 23,
-        "yes": 22,
-        "n-a-this-stack": 15
+        "on-request": 19,
+        "yes": 23,
+        "n-a-this-stack": 18
       },
-      "authority": "CLAUDE.md wins over any skill. AGENTS.md routing table wins over a skill self-description.",
+      "authority": "CLAUDE.md wins over any skill. AGENTS.md routing wins over a skill self-description. .agent/coding-directives.json is the coding contract.",
       "applies_to_poise_legend": {
         "yes": "Use whenever the trigger fits. No permission needed.",
         "on-request": "Fits the stack but is not routine. Do not invoke silently. When the trigger fits, recommend it in the questionnaire with reasoning, and wait for yes. Do not wait for the user to name the skill.",
-        "n-a-this-stack": "Cannot run on Expo + Vercel Hobby at budget zero, or is unrelated to Zero-Lag. Do not invoke."
-      }
+        "n-a-this-stack": "Cannot run on a framework-free PWA inlined by build.py plus Capacitor Android, with no backend, at budget zero, or is unrelated to Bequest. Do not invoke."
+      },
+      "schema_note": "Key name inherited from the shared agent pack schema. The content below is Bequest, not Poise. Retargeted on 2026-11-12: this file previously carried Zero-Lag flags and notes."
     }
   }
 }
