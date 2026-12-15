@@ -8137,7 +8137,7 @@ function clearAllTestData(){
       localStorage.removeItem('bequest.lastslot');
       localStorage.removeItem('bequest.cloud');
       localStorage.removeItem('bequest.sound');
-      localStorage.removeItem('bequest.crash.v1');
+      crashClear();   // the reports live under CRASH_KEY; 'bequest.crash.v1' was never written
     } catch(e){}
     S = null;
     META = {lives:0, lp:0, ach:{}, done:{}, eggs:{}, rec:{}, countriesPlayed:{}, perks:{}, tipsOff:false, premium:{plus:false, lifetime:false, protoUnlocked:false}};

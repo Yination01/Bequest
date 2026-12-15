@@ -4931,8 +4931,12 @@ t('Settings and the title speak to a player, not to a tester', () => {
     // and the control itself: it erases, and says so in a player's words
     const meta = JSON.stringify(G.META), store = Object.assign({}, localStorage._d);
     try {
+      G.recordCrash('error', 'test', 'boom');
+      if (!G.crashLog().length) return 'no problem report could be recorded for this check';
       G.AUTOCONFIRM = true; G.LASTPOP = null; G.clearAllTestData();
       if (G.currentSaveInfo() || G.S !== null) return '"Erase everything" left a life behind';
+      // it removed a key the game never wrote ('bequest.crash.v1'), so the reports stayed
+      if (G.crashLog().length) return '"Erase everything" left ' + G.crashLog().length + ' problem report(s) behind';
       if (!G.LASTPOP || !/erased/i.test(G.LASTPOP.title)) return 'after erasing, the game no longer says that everything is erased';
       return bad('the answer after erasing', G.LASTPOP.title + ' ' + G.LASTPOP.text) || true;
     } finally { Object.assign(G.META, JSON.parse(meta)); localStorage._d = store; }
