@@ -91,6 +91,6 @@ engine changes.
   `capacitor.config.json`, `package.json` and `.github/workflows/android.yml`.
   Run `npm install && npx cap add android && npm run apk:debug`, or push and let CI do it.
 - Cloud saves (marked as coming soon in the app since December 2026, nothing is sent)
-- Store billing plumbing (the purchase flow is simulated)
+- Store billing plumbing (the prices are listed as coming soon, nothing can be bought)
 - Agency scores 53% against ReLife's modelled 55%, the one measurable deficit and
   far closer than the 41% once quoted here

@@ -70,8 +70,9 @@ refuses malformed replies and will never restore Bequest Plus from one.
 
 ## 6. Decide whether v1 sells anything
 
-The Plus screens and the Second Chance advert are **simulated**. Nothing is
-charged and no ad network is contacted.
+Bequest Plus cannot be bought: its prices are listed as coming soon (owner,
+2026-12-15). The Second Chance advert is **simulated**. Nothing is charged
+and no ad network is contacted.
 
 Shipping as-is is coherent and keeps the data declaration trivial. Shipping
 with billing means Play Billing, a real ads answer, and a rewrite of

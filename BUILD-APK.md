@@ -87,7 +87,7 @@ final step to `./gradlew bundleRelease`.
 2. **Application ID** is `app.bequest.game`. It cannot be changed after release.
 3. **Icons and splash.** Source art is in `assets/`. Generate the density buckets with
    `npx @capacitor/assets generate --android`.
-4. **Billing.** The purchase flow in `viewPlus()` is simulated. Wire it to Google Play
+4. **Billing.** The prices in `viewPlus()` are listed as coming soon and buy nothing. Wire them to Google Play
    Billing and keep the Plus feature gates exactly as they are — the test
    *"no content is ever locked behind payment"* must continue to pass.
 5. **Cloud saves.** Marked as coming soon in the app and switched off (`CLOUD_OPEN` in

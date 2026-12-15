@@ -120,7 +120,7 @@ choice.
 | References to alcohol or tobacco | **Yes** | Both are acquirable habits with tracked levels and health consequences. |
 | **Simulated gambling** | **Yes** | Gambling is an acquirable habit with a level, and appears in 21 events. **No real money is involved and nothing can be purchased with winnings.** |
 | Real gambling | **No** | No wagering of real money or anything of value. |
-| Ability to purchase items | **Not yet** | Purchase screens exist but are **simulated**; no billing is wired. Re-answer as Yes when billing ships. |
+| Ability to purchase items | **Not yet** | The prices of Bequest Plus are listed and marked as coming soon. Nothing can be bought and no billing is wired. Re-answer as Yes when billing ships. |
 | User interaction or content sharing | **No** | No accounts, no chat, no user-generated content, no leaderboards. |
 | Shares location | **No** | The in-game country is a setting, not the device location. |
 | Digital purchases | **Not yet** | As above. |
@@ -138,7 +138,7 @@ it down. The roadmap already expects 16+.
 - **Ads:** No. There is no ad network in the build. The "watch an ad"
   Second Chance is a simulated placeholder that contacts nothing. If a real
   network is added, this answer and `PRIVACY.md` both change.
-- **In-app purchases:** No, in this version. Simulated only.
+- **In-app purchases:** No, in this version. The prices are listed as coming soon and are not controls.
 - **Data safety:** see `PLAY_DATA_SAFETY.md`.
 - **News app:** No. **Government app:** No. **COVID app:** No.
 - **Financial features:** No. The investment system is fiction and

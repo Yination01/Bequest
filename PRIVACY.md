@@ -1,6 +1,6 @@
 # Privacy Policy for Bequest
 
-**Last updated: 2026-09-30**
+**Last updated: 2026-12-15**
 **Copyright (c) 2026 Yination / Bequest. All rights reserved.**
 
 This policy is a product draft. It is not legal advice. Nigeria's NDPR
@@ -77,10 +77,11 @@ delete all of them, under More, Problem reports.
 
 ## 6. Payments and ads
 
-In this version the Bequest Plus purchase screens and the optional ad for a
-Second Chance are **simulated**. No payment is taken, no card details are
-handled, and no ad network is contacted. When real billing is added this
-policy will be rewritten before the version ships.
+In this version Bequest Plus cannot be bought: its prices are listed and
+marked as coming soon. The optional ad for a Second Chance is **simulated**.
+No payment is taken, no card details are handled, and no ad network is
+contacted. When real billing is added this policy will be rewritten before
+the version ships.
 
 ## 7. Children
 
@@ -92,8 +93,9 @@ programme. Expect a 16+ or Mature rating.
 
 - **Delete a life:** delete the save slot in game.
 - **Delete problem reports:** More, Problem reports, Delete the reports.
-- **Delete everything:** clear the app's storage in Android settings, or
-  uninstall. Nothing survives elsewhere, because we hold nothing.
+- **Delete everything:** Settings, Erase everything. Or clear the app's
+  storage in Android settings, or uninstall. Nothing survives elsewhere,
+  because we hold nothing.
 - **Export:** the game can export a save as a file you keep.
 
 There is no account to close and no deletion request to send us, because we

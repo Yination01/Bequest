@@ -1,6 +1,6 @@
 # Terms of Use for Bequest
 
-**Last updated: 2026-09-30**
+**Last updated: 2026-12-15**
 **Copyright (c) 2026 Yination / Bequest. All rights reserved.**
 
 A product draft, not legal advice. Nigeria's NDPR and Nigerian law apply.
@@ -38,10 +38,11 @@ sync is built, this section is rewritten before that version ships.
 
 ## 5. Purchases
 
-In this version Bequest Plus and the optional ad are **simulated**. No money
-changes hands. If and when real billing is added, purchases will be handled
-by Google Play under Google's terms, refunds will follow Play policy, and
-these terms will be updated before that version ships.
+In this version Bequest Plus cannot be bought: its prices are listed and
+marked as coming soon. The optional ad is **simulated**. No money changes
+hands. When real billing is added, purchases will be handled by Google Play
+under Google's terms, refunds will follow Play policy, and these terms will
+be updated before that version ships.
 
 Plus is tied to your purchase, not to a save file, and is never granted by
 restoring a sync.

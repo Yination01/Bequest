@@ -1,7 +1,7 @@
 # Play Data safety draft for Bequest
 
 Fill this into Play Console when a Play account exists. Keep it honest.
-Last updated: 2026-09-30.
+Last updated: 2026-12-15.
 
 **There is no Bequest server.** Answers below assume local-only processing.
 Cloud sync is not in this version: the Saves page shows a notice and
@@ -13,7 +13,7 @@ named, rewrite this file before the store listing goes live.
 | Type | Collected | Shared with others | On device only | Why |
 |---|---|---|---|---|
 | Personal info (name, email, address) | No | No | n/a | No accounts. The game never asks. |
-| Financial info | No | No | n/a | Purchases are simulated in this version. |
+| Financial info | No | No | n/a | Nothing can be bought in this version. |
 | Location | No | No | n/a | The in-game country is a setting, not your location. |
 | Contacts, photos, messages, audio, files | No | No | n/a | Not requested. |
 | App activity (in-game progress) | Yes | No | Yes | Saves, achievements, records. Needed to play. |
@@ -30,8 +30,7 @@ file stays on the device unless the player moves it.
 ## Security
 
 - Data in transit: not applicable to Bequest servers, because there are
-  none. Cloud sync uses whatever transport the player's chosen server
-  offers.
+  none. This version sends nothing.
 - Users can delete save slots in game, delete all problem reports in game,
   and erase everything by clearing app storage or uninstalling.
 - Independent security review: no.
@@ -49,14 +48,13 @@ file stays on the device unless the player moves it.
 
 - `VIBRATE`, for haptic feedback. Toggleable in game under Sound and feel.
 - Nothing else. No location, no storage, no network permission is needed
-  for normal play; the network is only touched if the player turns cloud
-  sync on.
+  for play. This version does not touch the network.
 
 ## Before this goes live
 
 - [ ] Name a real legal contact inbox and replace the placeholder in
       `PRIVACY.md` and `TERMS.md`.
-- [ ] Re-check this file if real billing or real ads are added; both are
-      simulated today and both change these answers.
+- [ ] Re-check this file if real billing or real ads are added; billing is
+      absent and the ad is simulated today, and both change these answers.
 - [ ] Re-check if a crash destination is chosen; diagnostics would then
       become transmitted data.

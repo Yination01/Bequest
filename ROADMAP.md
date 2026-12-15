@@ -612,7 +612,7 @@ Required before it goes on a store, in rough order.
 | # | Item | Why |
 |---|---|---|
 | 17 | ~~**A stable signing key**~~ — **done** | `resources/bequest-debug.keystore` is committed, CI pins its fingerprint (`54:51:2D:22:...:A5`) and refuses to publish without it, and the shipped v1.0.64 carries that certificate. Before this, every runner generated its own key: v1.0.57 and v1.0.58 are signed with two different certificates, so no build before the keystore could upgrade any other. An install signed with that old key needs one uninstall, after which the chain is stable. |
-| 18 | **Google Play Billing** | The purchase flow is simulated. The Plus gates already exist and are enforced by a test. |
+| 18 | **Google Play Billing** | Not built. Since December 2026 the three prices are listed as coming soon and are not controls: the simulated purchase gave Plus away after one confirm. The Plus gates exist and are enforced by a test. |
 | 19 | **Firebase cloud saves** | Decided, not built. Since December 2026 the card on the Saves page is a notice that says so, and the app sends nothing (`CLOUD_OPEN`). Backup to a file works. |
 | 20 | ~~**Privacy policy and data declaration**~~ — **drafted** | Play requires both. We collect nothing, which makes this easy and worth saying loudly. |
 | 21 | ~~**Content rating**~~ — **answered and measured** | Crime, alcohol, drugs, gambling. Expect 16+. Declare honestly. |
@@ -765,6 +765,46 @@ because English is short. The game has been run in it.
 | 28 | **iOS** | The build is a WebView; the same bundle would run. Only worth it once Android is proven. |
 
 ---
+
+## The December 2026 list
+
+A first look at v1.0.66 on phone sizes (320 to 430 px wide) gave twelve points. The owner ruled on
+them on 2026-12-15 (`DECISIONS.md`). This is what each one turned into on the branch
+`arena/fixes-bequest`. The commit messages hold the detail. Every point has a check in section 4r of
+`pwa/tests/suite.js` that failed first, and mutants that it catches.
+
+| # | Found | Now |
+|---|---|---|
+| 1 | A price button gave Bequest Plus away after one confirm. | The three prices are listed, marked as coming soon, and are not controls. "Restore purchases" is gone. The developer switch stays. |
+| 2 | The cloud card took a code and a server that could not work. | The card is a notice and nothing is sent. Backup to a file is as it was. The menu and Settings no longer promise a cloud control. |
+| 3 | "Skip tour" left the tour armed: AGE UP brought it back at step 2 of 6. | Skip ends the tour. Its question covers the page until it is answered. |
+| 4 | The top block took 244 of 568 px on a small phone, 325 with four chips, and 282 and 339 at the largest text size. It stood whole on menu pages too. | A grid: the name on its own line, the chips under it to the right edge. 225 and 249 px there, at every text size of the game. On a menu page it is one line with the name and the money, 67 px. Opening a menu page closes the details sheet. |
+| 5 | Text of 8 to 10 px (34 kinds under 11 px). | Nothing is set under 11 px, and the six numbers fit the screen. |
+| 6 | Buttons under 44 px. | Every button is at least 44 px high, or its tap area is. |
+| 7 | A menu page had no way back of its own, and its tabs were dimmed. | "Close" on every menu page, the tabs are not dimmed, and Back leaves the page first. |
+| 8 | The chip read "7/4 ACTIONS" after a fall in health, and a newborn started at "2/3". | What is left is held against the year's own total. |
+| 9 | The name box took any length. | A typed name stops at 24 letters. The longest name the game makes has 18. |
+| 10 | A person "works as a server" and is "retired" at once. | A retired person "worked as". |
+| 11 | A dead character was offered "Continue life". | "See obituary". It opens what it opened. |
+| 12 | Tester's words in Settings, and "Prototype build" on the title. | A player's words. "Erase everything" now also deletes the problem reports: it removed a key the game never wrote. |
+
+Open after this list:
+
+- **Point 4, the phone's own text size.** An Android WebView enlarges every text by the phone's font
+  scale and leaves the boxes as they are. Holding it needs the native side (`setTextZoom(100)`, for
+  instance the `@capacitor/text-zoom` plugin). Not built: it cannot be tried without a phone, and it
+  takes the phone's setting away from a player who needs large text. The owner decides.
+- A sum of nine digits at 320 px overlaps the job in the top block. `money()` prints every digit.
+- The menu button works while an event question is open, and the question is lost.
+- With more than three lives a free player sees "Advertisement: A short ad would play here between
+  lives", and the death page says "Watch an ad for a Second Chance". Both are simulated.
+- Back on a tab closes a page left open on another tab and draws it under the wrong tab.
+- The difficulty table on New life (`.cmp`) cuts "BRUTAL" under 412 px.
+- The text size chosen in Settings is kept with the life (`S.textSize`). `META.textSize` is written
+  and never read, so a new life starts at Normal again.
+- Two old checks fail by chance in whole runs: 'median lifespan is plausible on Normal (60-90)' and
+  'a whole life no longer banks its salary by default' (3 of 300 runs alone, on `main` too).
+- The title says "1 lives".
 
 ## What I would actually do, given a free hand
 
