@@ -8255,6 +8255,9 @@ function handleImport(input){
 }
 
 /* ---- cloud sync (configurable endpoint; see settings) ---- */
+/* Cloud sync is marked coming soon (owner, 2026-12-15, ROADMAP 19). While this
+   is false nothing is sent or fetched, whatever an older build stored. */
+const CLOUD_OPEN=false;
 let CLOUD={on:false,code:'',url:'',status:'off'};
 try{ CLOUD=Object.assign(CLOUD,JSON.parse(localStorage.getItem('bequest.cloud')||'{}')); }catch(e){}
 function cloudSaveCfg(){ try{localStorage.setItem('bequest.cloud',JSON.stringify(CLOUD));}catch(e){} }
@@ -8314,6 +8317,7 @@ function cloudMergeMeta(remote){
 }
 
 function cloudPush(quiet){
+  if(!CLOUD_OPEN)return;
   if(!quiet&&!requirePlus('cloud sync'))return;
   if(!CLOUD.code)return quiet?null:popupOK('No sync code','Set a sync code first.');
   fetch((CLOUD.url||'')+'/cloud/'+encodeURIComponent(CLOUD.code),{method:'PUT',
@@ -8324,6 +8328,7 @@ function cloudPush(quiet){
    .catch(()=>{ CLOUD.status='offline'; cloudSaveCfg(); if(!quiet)popupOK('Offline','Could not reach the sync server.'); });
 }
 function cloudPull(){
+  if(!CLOUD_OPEN)return;
   if(!requirePlus('cloud sync'))return;
   if(!CLOUD.code)return popupOK('No sync code','Set a sync code first.');
   fetch((CLOUD.url||'')+'/cloud/'+encodeURIComponent(CLOUD.code))
@@ -12643,15 +12648,8 @@ function viewSaves(){
       <div class="hsub dim">Restores slots and progress. Overwrites what is here.</div></div><i>\u2191</i></button>
     <input type="file" id="importfile" accept="application/json,.json" style="display:none" onchange="handleImport(this)"></div>`;
   h+=`<div class="card"><div class="ct">Cloud sync <span class="plus">PLUS</span></div>
-    <div class="hsub dim mb">Enter the same sync code on another device to carry your progress across. Status: <b>${esc(CLOUD.status)}</b></div>
-    <label class="cl">Sync code<input value="${esc(CLOUD.code)}" placeholder="choose any phrase" oninput="setCloud('code',this.value)"></label>
-    <label class="cl">Server<input value="${esc(CLOUD.url)}" placeholder="leave blank to use this server" oninput="setCloud('url',this.value)"></label>
-    <div class="hsub dim">Your saves are sent to whatever server you name here, so only
-      name one you trust. Saves coming back are checked before they are written, and
-      Bequest Plus is never restored from a sync \u2014 it belongs to your purchase.</div>
-    <label class="clrow"><input type="checkbox" ${CLOUD.on?'checked':''} onchange="setCloud('on',this.checked)"> Upload automatically after every save</label>
-    <div class="grid3 mt"><button class="mini" onclick="cloudPush()">Upload now</button>
-      <button class="mini" onclick="cloudPull()">Download</button></div></div>`;
+    <div class="hsub dim"><span class="soon">Coming soon</span> Carrying your progress to another device is not built yet.
+      Until it is, the backup file above moves everything by hand.</div></div>`;
   return h;
 }
 function profileRows(rows){
