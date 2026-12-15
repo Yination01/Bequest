@@ -12856,7 +12856,7 @@ function renderTitle(){
         <div class="save-card-name">${esc(sInfo.name)}, Age ${sInfo.age}${sInfo.alive?'':' (deceased)'}</div>
         <div class="save-card-meta">${esc(sInfo.job)} · ${esc(sInfo.country)} · ${diffDef(sInfo.diff).n} · ${money(sInfo.money)}</div>
         <div class="save-card-actions">
-          <button class="btn primary" onclick="resume()">Continue life</button>
+          <button class="btn primary" onclick="resume()">${sInfo.alive?'Continue life':'See obituary'}</button>
           <button class="btn danger-outline" onclick="deleteLocalSave(${sInfo.slot||1})">Delete save</button>
         </div>
       </div>

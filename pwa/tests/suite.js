@@ -4872,6 +4872,25 @@ t('a retired person is not said to be working', () => {
   return /work(s|ed) as/.test(idle) ? 'a retired person who never had a job is given one' : true;
 });
 
+t('the title does not offer to continue a life that has ended', () => {
+  // The title read "Age 74 (deceased)" over the button "Continue life". The
+  // button opens the obituary, where an heir or a new life is chosen.
+  const real = global.document.getElementById, els = {};
+  global.document.getElementById = id => els[id] || (els[id] = stub());
+  try {
+    const title = () => { G.save(); G.renderTitle(); return (els['screen-title'] || {}).innerHTML || ''; };
+    G.newGame({ typed: true, name: 'Ada Vale' });
+    if (!/onclick="resume\(\)">Continue life</.test(title())) return 'a living character lost "Continue life"';
+    G.S.alive = false; G.S.cause = 'old age';
+    const dead = title();
+    if (!/\(deceased\)/.test(dead)) return 'the save card no longer says that the character is dead';
+    if (/Continue life/.test(dead)) return 'a dead character is offered "Continue life"';
+    const btn = dead.match(/onclick="resume\(\)">([^<]+)</);
+    if (!btn) return 'a dead character has no way to the obituary';
+    return /obituary/i.test(btn[1]) ? true : 'the way to the obituary reads "' + btn[1] + '"';
+  } finally { global.document.getElementById = real; G.newGame({}); G.save(); }
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {
