@@ -4830,6 +4830,33 @@ t('opening a menu page closes the details sheet', () => {
   } finally { global.document.getElementById = real; }
 });
 
+t('a typed name has a limit, and no name the game makes is cut by it', () => {
+  // The name box took any length. At 320 px a name of 50 letters in short
+  // words took five lines of the top block, and one long word ran off the screen.
+  const real = global.document.getElementById, els = {};
+  global.document.getElementById = id => els[id] || (els[id] = stub());
+  try {
+    G.CREATE = {name:'',gender:'',country:'',typed:false,diff:'normal',mods:null};
+    G.renderCreate();
+    const box = ((els['screen-create'] || {}).innerHTML || '').match(/<input id="cname"[^>]*>/);
+    if (!box) return 'the name box was not found';
+    const max = +((box[0].match(/maxlength="(\d+)"/) || [])[1] || 0);
+    if (!max) return 'the name box has no limit';
+    if (max > 30) return 'a limit of ' + max + ' letters is more than two lines of the top block on a small phone';
+    let longest = '';
+    Object.values(G.DATA.names).forEach(N => {
+      const by = (a, b) => b.length - a.length, full = N.m.concat(N.f).sort(by)[0] + ' ' + N.l.slice().sort(by)[0];
+      if (full.length > longest.length) longest = full;
+    });
+    if (longest.length > max) return 'the game can make "' + longest + '", longer than the limit of ' + max;
+    G.newGame({ name: 'Start' + 'w'.repeat(55), typed: true });
+    if (G.S.name.length > max) return 'a typed name of 60 letters became a name of ' + G.S.name.length + ' letters';
+    if (G.S.name.indexOf('Start') !== 0) return 'a long typed name lost its beginning: "' + G.S.name + '"';
+    G.newGame({ name: '  Ada Lovelace  ', typed: true });
+    return G.S.name === 'Ada Lovelace' ? true : 'an ordinary typed name changed: "' + G.S.name + '"';
+  } finally { global.document.getElementById = real; }
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {

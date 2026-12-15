@@ -8015,6 +8015,9 @@ const IC={
 };
 
 
+/* The longest name the game makes has 18 letters. A typed one may have 24:
+   two lines of the top block on the smallest phone. */
+const NAME_MAX=24;
 function nameFor(reg,g){ const N=DATA.names[reg]||DATA.names.west; return pick(g==='m'?N.m:N.f); }
 function surFor(reg){ const N=DATA.names[reg]||DATA.names.west; return pick(N.l); }
 function cityFor(reg){ return pick(DATA.cities[reg]||DATA.cities.west); }
@@ -8450,7 +8453,7 @@ function newGame(opts){
   const reg=(DATA.countries.find(x=>x.id===c)||DATA.countries[0]).reg;
   const tw=DATA.wealthTiers, roll=ri(1,100); let acc=0, tier=tw[2];
   for(const t of tw){ acc+=t.w; if(roll<=acc){tier=t;break;} }
-  let givenName=(opts.name&&opts.name.trim())||'';
+  let givenName=(opts.name&&opts.name.trim().slice(0,NAME_MAX).trim())||'';
   if(givenName && !opts.typed){
     // the name was rolled, not typed: it must belong to this country's pool
     const pool=DATA.names[reg];
@@ -12895,7 +12898,7 @@ function renderCreate(){
   document.getElementById('screen-create').innerHTML=`<div class="title create">
     <h2>New life</h2>
 
-    <label>Name <div class="inrow"><input id="cname" value="${esc(CREATE.name)}" placeholder="random"
+    <label>Name <div class="inrow"><input id="cname" value="${esc(CREATE.name)}" placeholder="random" maxlength="${NAME_MAX}"
       oninput="CREATE.name=this.value;CREATE.typed=true"><button class="dicebtn" onclick="rnd('name')">${DICE}</button></div></label>
     <label>Gender <div class="inrow"><select onchange="CREATE.gender=this.value">
       <option value=""${CREATE.gender?'':' selected'}>Random</option>
