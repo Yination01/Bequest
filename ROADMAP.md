@@ -613,7 +613,7 @@ Required before it goes on a store, in rough order.
 |---|---|---|
 | 17 | ~~**A stable signing key**~~ — **done** | `resources/bequest-debug.keystore` is committed, CI pins its fingerprint (`54:51:2D:22:...:A5`) and refuses to publish without it, and the shipped v1.0.64 carries that certificate. Before this, every runner generated its own key: v1.0.57 and v1.0.58 are signed with two different certificates, so no build before the keystore could upgrade any other. An install signed with that old key needs one uninstall, after which the chain is stable. |
 | 18 | **Google Play Billing** | The purchase flow is simulated. The Plus gates already exist and are enforced by a test. |
-| 19 | **Firebase cloud saves** | Decided, not built. The prototype syncs to a sandbox server that will not exist. |
+| 19 | **Firebase cloud saves** | Decided, not built. Since December 2026 the card on the Saves page is a notice that says so, and the app sends nothing (`CLOUD_OPEN`). Backup to a file works. |
 | 20 | ~~**Privacy policy and data declaration**~~ — **drafted** | Play requires both. We collect nothing, which makes this easy and worth saying loudly. |
 | 21 | ~~**Content rating**~~ — **answered and measured** | Crime, alcohol, drugs, gambling. Expect 16+. Declare honestly. |
 | 22 | ~~**Store listing**~~ — **drafted** | Screenshots, description, and a name search against the registers one final time. |

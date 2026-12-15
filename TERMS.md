@@ -30,12 +30,11 @@ We hold no copy. If you lose your phone, clear app storage, or uninstall,
 the saves are gone and we cannot restore them. Export a save if it matters
 to you.
 
-## 4. Cloud sync is a feature you point somewhere
+## 4. Cloud sync is not in this version
 
-If you enable sync you choose the server. You are sending your saves to
-somebody else's machine on your own initiative. We do not operate it,
-endorse it, or take responsibility for what happens to data you send there.
-Anyone with your sync code may be able to read what is stored under it.
+The Saves page marks sync as coming soon. This version sends your saves to
+nobody. A backup file that you export is yours to keep and to move. When
+sync is built, this section is rewritten before that version ships.
 
 ## 5. Purchases
 

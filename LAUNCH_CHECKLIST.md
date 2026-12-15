@@ -63,10 +63,10 @@ gate in `_shared/validate.ts`. Two vendors for one job is worse than one.
 **Recommendation:** reuse the Supabase pattern rather than standing up
 Firebase, unless Firebase is wanted for something else as well.
 
-Until a host exists, the shipped sync posts to an address the player types.
-That is now honestly described in the app, in `PRIVACY.md` section 3 and in
-`TERMS.md` section 4, and the client refuses malformed replies and will
-never restore Bequest Plus from one.
+Until a host exists, sync is marked as coming soon (owner, 2026-12-15): the
+card on the Saves page is a notice and the app sends nothing. `PRIVACY.md`
+section 3 and `TERMS.md` section 4 say so. The client code is kept: it
+refuses malformed replies and will never restore Bequest Plus from one.
 
 ## 6. Decide whether v1 sells anything
 

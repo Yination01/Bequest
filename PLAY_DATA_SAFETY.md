@@ -4,8 +4,8 @@ Fill this into Play Console when a Play account exists. Keep it honest.
 Last updated: 2026-09-30.
 
 **There is no Bequest server.** Answers below assume local-only processing.
-The optional cloud sync sends to an address the player types, which is a
-third party we neither run nor can see. If a first-party host is ever
+Cloud sync is not in this version: the Saves page shows a notice and
+nothing is sent to anyone. If a first-party host is ever
 named, rewrite this file before the store listing goes live.
 
 ## Data collected
@@ -22,10 +22,10 @@ named, rewrite this file before the store listing goes live.
 
 ## Cloud sync, declared honestly
 
-The optional sync feature transmits the player's saves to **a server
-address the player enters themselves**. Declare this as user-initiated
-transfer to a third party chosen by the user, not as collection by us.
-It is off unless the player turns it on and types an address.
+Not in this version. The card on the Saves page says that sync is coming
+and holds no control, so there is nothing to declare. When sync is built,
+write here what is sent and to whom before that version ships. A backup
+file stays on the device unless the player moves it.
 
 ## Security
 

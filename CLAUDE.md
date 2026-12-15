@@ -23,8 +23,8 @@ An offline, single-player, text-based life simulator. A Capacitor WebView
 over one inlined HTML bundle. `appId` is `app.bequest.game`.
 
 **There is no backend.** No accounts, no analytics, no server. Cloud sync
-posts to a URL the player types. Say so plainly rather than implying
-infrastructure that does not exist.
+is marked as coming soon and sends nothing (`DECISIONS.md`, 2026-12-15). Say
+so plainly rather than implying infrastructure that does not exist.
 
 ## Hard rules
 

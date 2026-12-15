@@ -90,8 +90,8 @@ final step to `./gradlew bundleRelease`.
 4. **Billing.** The purchase flow in `viewPlus()` is simulated. Wire it to Google Play
    Billing and keep the Plus feature gates exactly as they are — the test
    *"no content is ever locked behind payment"* must continue to pass.
-5. **Cloud saves.** The prototype syncs to the local endpoint in `serve.py`. Swap in
-   Firebase (anonymous auth, optional Google linking) per `DECISIONS.md`.
+5. **Cloud saves.** Marked as coming soon in the app and switched off (`CLOUD_OPEN` in
+   `pwa/game.js`). Build the host per `DECISIONS.md` and `LAUNCH_CHECKLIST.md` section 5.
 6. **Content rating.** The game includes crime, alcohol, drug references and gambling.
    Expect a 16+ rating; declare these honestly in the Play console questionnaire.
 7. **Name.** `LEGAL.md` records why this is called Bequest and not Lifespan. Search
