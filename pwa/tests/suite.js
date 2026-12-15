@@ -4739,6 +4739,38 @@ t('the six numbers of the top block shrink to the screen and use its whole width
   return right + back === left ? true : 'the row stops ' + (right + back) + ' px short of the right edge and ' + left + ' px short of the left';
 });
 
+t('every button is at least 44 px, or the area that takes the tap is', () => {
+  // "Show details" was 25 px high and the buttons under a card 26 px (Study,
+  // Save here, Load). The quality bar asks for 44 px. One rule gives every
+  // control the size. A control that keeps a smaller box is named here and
+  // must grow the area that takes the tap instead.
+  const smallBox = ['statToggle', 'dicebtn', 'linkbtn'];
+  const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = (css.match(/[^{}]+\{[^{}]*\}/g) || []).map(r => [r.split('{')[0].trim().split(/\s*,\s*/), r.split('{')[1]]);
+  const px = (body, prop) => { const m = body.match(new RegExp('(?:^|;|\\s)' + prop + '\\s*:\\s*([\\d.]+)px')); return m ? +m[1] : null; };
+  const base = rules.find(r => r[0].includes('button') && px(r[1], 'min-height') >= 44);
+  if (!base) return 'no rule gives every button a height of 44 px';
+  if (!['select', 'summary'].every(x => base[0].includes(x)) || !base[0].some(x => /^input/.test(x))) return 'the rule leaves out select, summary or input';
+  if (!rules.some(r => r[0].includes('button') && px(r[1], 'min-width') >= 44)) return 'no rule gives every button a width of 44 px';
+  // the classes the game puts on a control, read from the pages it writes
+  const used = new Set();
+  fs.readdirSync(DIR).filter(f => /\.(js|py)$/.test(f)).forEach(f =>
+    (fs.readFileSync(path.join(DIR, f), 'utf8').match(/<(?:button|select|input|summary)\b[^>]*class=\\?["'][^"'\\]*/g) || [])
+      .forEach(tag => tag.replace(/^.*class=\\?["']/, '').replace(/\$\{.*$/, '').split(/\s+/).forEach(c => c && used.add(c))));
+  const bad = [];
+  rules.forEach(([sels, body]) => sels.forEach(sel => {
+    const subject = sel.split(/[\s>+~]+/).pop();
+    if (/::|:before|:after|\[type=range\]/.test(subject)) return;
+    const cls = (subject.match(/\.[\w-]+/g) || []).map(c => c.slice(1));
+    if (!/^(button|select|summary|input)\b/.test(subject) && !cls.some(c => used.has(c))) return;
+    if (cls.some(c => smallBox.includes(c))) return;
+    ['min-height', 'height', 'min-width', 'width'].forEach(prop => { const v = px(body, prop); if (v !== null && v < 44) bad.push(sel + ' ' + prop + ' ' + v + 'px'); });
+  }));
+  if (bad.length) return bad.length + ' controls are set under 44 px: ' + bad.slice(0, 3).join('; ');
+  const noArea = smallBox.filter(c => !rules.some(r => r[0].includes('.' + c + '::after') && /position:absolute/.test(r[1]) && /inset:-\d/.test(r[1])));
+  return noArea.length ? 'keeps a small box and does not grow the tap area: ' + noArea.join(', ') : true;
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {

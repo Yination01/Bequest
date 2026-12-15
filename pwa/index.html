@@ -249,6 +249,14 @@ details.card[open]>summary:after{transform:rotate(90deg)}details.card>.detailbod
 /* tap targets: the bar asks for a comfortable minimum */
 .nav button{min-height:52px}
 .row,.choice,.btn,.mini{min-height:44px}
+/* Every other control too (quality bar: touch targets 44 px). */
+button,select,summary,input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}
+button{min-width:44px}
+/* Where a taller box would cost the page room, the box keeps its size and the
+   area that takes the tap grows around it. */
+.statToggle,.dicebtn,.linkbtn{min-height:0;min-width:0;position:relative}
+.statToggle::after,.linkbtn::after{content:"";position:absolute;inset:-10px 0}
+.dicebtn::after{content:"";position:absolute;inset:-8px -6px}
 
 .crashsum{background:#0b1220;border:1px solid #23324a;border-radius:10px;padding:10px 12px;
   color:#9fb0c9;font-size:13px;line-height:1.5;margin:10px 0}
@@ -355,8 +363,6 @@ details.card[open]>summary:after{transform:rotate(90deg)}details.card>.detailbod
   letter-spacing:.1em;margin-bottom:9px}
 .cl input{padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);
   font-size:14px;text-transform:none;letter-spacing:0}
-.clrow{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
-.clrow input{accent-color:var(--am);width:17px;height:17px}
 
 
 /* ================= v2 INTERFACE ================= */
@@ -547,9 +553,9 @@ i.dim2{font-style:normal;font-size:11px;color:var(--dim);font-weight:700}
 .secthead{background:linear-gradient(145deg,#1a2540,#131c2e)}
 .secthead-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px}
 .backbtn{background:none;border:0;color:var(--am);font-size:13px;font-weight:650;cursor:pointer;
-  padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+  padding:6px 0;min-height:44px;display:inline-flex;align-items:center}
 .refreshbtn{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--tx);font-size:12px;font-weight:650;
-  padding:5px 11px;min-height:34px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+  padding:5px 11px;min-height:44px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
   touch-action:manipulation;transition:all .15s ease}
 .refreshbtn:active{background:var(--card2);border-color:var(--am);color:var(--am);transform:scale(.96)}
 .secttitle{font-size:19px;font-weight:750}
