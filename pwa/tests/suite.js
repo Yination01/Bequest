@@ -99,6 +99,13 @@ function pressAll(html){
   while ((m = re.exec(html))) { n++; try { new Function('G', 'with(G){' + m[1] + '}')(G); } catch (e) {} }
   return n;
 }
+/* The top block as the player sees it. renderHeader() writes into #hdr. */
+function headerHTML(){
+  const real = global.document.getElementById, hdr = stub();
+  global.document.getElementById = id => id === 'hdr' ? hdr : stub();
+  try { G.renderHeader(); } finally { global.document.getElementById = real; }
+  return hdr.innerHTML;
+}
 /* Many tests are about ordinary life. Prison replaces the activity list and
    short-circuits jobLocked(), so those tests need a subject who is free. */
 /* Cheap subject for tests that only care about state, not history. */
@@ -4622,6 +4629,47 @@ t('skipping the tour ends it there and then', () => {
   if (!/\bshow\b/.test(layer)) return 'the question about later tips is not shown';
   if (/modal-tour/.test(layer)) return 'the question sits on the see-through tour layer, so the page under it stays live';
   if (answers !== 2) return 'the question about later tips should have two answers, it has ' + answers;
+  return true;
+});
+
+/* Every "left/total" pair of numbers the top block shows. */
+const headerCounts = () => [...headerHTML().replace(/<[^>]*>/g, ' ').matchAll(/(\d+)\s*\/\s*(\d+)/g)].map(m => [+m[1], +m[2]]);
+t('the count of actions never shows more left than the year holds', () => {
+  // The total was worked out anew at every draw. It falls when health drops,
+  // a child arrives or a disability comes, so the chip could read "7/5".
+  let tries = 0;
+  do { atAge(29); G.S.stats.discipline = 80; G.ageUp(); } while ((!G.S.alive || G.S.jailLeft > 0) && tries++ < 40);
+  if (!G.S.alive) return 'no living subject';
+  const left = G.S.actionsLeft, start = headerCounts();
+  if (!start.length) return 'the top block shows no count of actions';
+  if (start.some(c => c[0] !== left || c[1] !== left)) return 'a new year does not start whole: ' + start.join(' | ');
+  G.S.stats.health = 5; G.S.disabled = true; G.S.dependents = 2;
+  if (G.actionsPerYear() >= left) return 'the allowance did not fall, so this proves nothing';
+  const fell = headerCounts();
+  if (fell.some(c => c[0] !== left || c[1] !== left)) return 'after a fall in health the top block reads ' + fell.map(c => c.join('/')).join(' and ') + ' with ' + left + ' left';
+  const lit = (G.viewActs().match(/class="pip on"/g) || []).length;
+  if (lit !== left) return 'Activities lights ' + lit + ' pips with ' + left + ' actions left';
+  G.S.actionsLeft--;
+  const used = headerCounts();
+  if (used.some(c => c[0] !== left - 1 || c[1] !== left)) return 'after one action the top block reads ' + used.map(c => c.join('/')).join(' and ');
+  G.S.actionsLeft = left + 2;                       // whatever may one day hand out an action
+  const more = headerCounts();
+  if (more.some(c => c[0] > c[1])) return 'with actions added the top block reads ' + more.map(c => c.join('/')).join(' and ');
+  return true;
+});
+t('a newborn and an older save start with a whole count of actions', () => {
+  G.newGame({});
+  const born = headerCounts();
+  if (!born.length) return 'the top block shows no count of actions';
+  if (born.some(c => c[0] !== c[1])) return 'a newborn who has done nothing reads ' + born.map(c => c.join('/')).join(' and ');
+  // a save from before the year's total was kept, loaded in the middle of a bad year
+  atAge(40); G.S.actionsLeft = 6; G.S.stats.health = 5; delete G.S.actionsYear;
+  G.migrate();
+  const old = headerCounts();
+  if (old.some(c => c[0] > c[1])) return 'an older save reads ' + old.map(c => c.join('/')).join(' and ');
+  G.S.actionsLeft--;
+  const next = headerCounts();
+  if (next.some((c, i) => c[1] !== old[i][1])) return 'the total of an older save moved within the year: ' + old.join(' | ') + ' then ' + next.join(' | ');
   return true;
 });
 
