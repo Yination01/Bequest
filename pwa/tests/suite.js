@@ -4588,6 +4588,18 @@ t('the Saves page offers no cloud control while cloud sync is not built', () => 
   if (!/exportSave\(/.test(html) || !/importSave\(/.test(html)) return 'backup to a file lost a control';
   return true;
 });
+t('the menu and Settings promise no cloud control while cloud sync is not built', () => {
+  // The Saves page holds slots and backup files. Its line in the menu said
+  // "cloud transfer", and its row in Settings "export, import and sync".
+  fresh();
+  const line = (G.MENU_PAGES.find(p => p[0] === 'save') || [])[2] || '';
+  if (/cloud|sync/i.test(line)) return 'the menu says of Saves: ' + line;
+  if (!/backup/i.test(line)) return 'the menu no longer says that Saves holds the backup files: ' + line;
+  G.S.moreView = 'settings';
+  const row = ((G.viewMore().match(/onclick="setMore\('save'\)">(.*?)<\/button>/) || [])[1] || '').replace(/<[^>]+>/g, ' ');
+  if (!/export/.test(row)) return 'the Settings row that leads to Saves is gone, or no longer names the backup: ' + row;
+  return /cloud|sync/i.test(row) ? 'Settings says of Saves: ' + row : true;
+});
 t('nothing leaves the device while cloud sync is not built', () => {
   // A phone that ticked "Upload automatically" in an older build would go on
   // sending every save, with no control left to stop it.
