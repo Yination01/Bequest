@@ -358,8 +358,11 @@ button{min-width:44px}
 #hdr{padding:calc(12px + env(safe-area-inset-top)) 64px 10px 14px;background:
   radial-gradient(120% 100% at 0% 0%, #1b2743 0%, #101829 55%, #0b1120 100%);
   border-bottom:1px solid var(--line)}
-.hero{display:flex;align-items:center;gap:12px}
-.avwrap{position:relative;width:74px;height:74px;flex:0 0 74px}
+/* Picture, name block, money. The chips have their own line: they run under
+   the money as well and to the right edge, below the menu button. Beside the
+   money they took up to four lines. */
+.hero{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:0 12px;align-items:center}
+.avwrap{position:relative;width:74px;height:74px;flex:0 0 74px;grid-row:1/span 4}
 .ring{position:absolute;inset:0;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:4;stroke-linecap:round}
 .ring .rbg{stroke:rgba(255,255,255,.07)}
@@ -370,15 +373,20 @@ button{min-width:44px}
 .agepill{position:absolute;right:-2px;bottom:-2px;min-width:24px;height:22px;padding:0 6px;border-radius:11px;
   background:linear-gradient(90deg,var(--am),var(--am2));color:#1a1204;font-size:12px;font-weight:800;
   display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.4)}
-.hinfo{flex:1;min-width:0}
+.hinfo{display:contents}
+/* The name has its own line, and a word in it that is too long breaks: it
+   used to run under the money. The money sits beside the job and the place. */
+.hname,.hjob,.hloc{grid-column:2}
+.hname{grid-column:2/-1;overflow-wrap:anywhere}
+.hname .gen{flex:none}
 .hname{font-size:16.5px;font-weight:750;display:flex;align-items:center;gap:6px;letter-spacing:-.01em}
 .hjob{font-size:12.5px;color:var(--am);font-weight:600;margin-top:1px}
 .hloc{font-size:11px;color:var(--dim)}
-.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;grid-column:2/-1;margin-right:-50px}
 .ch{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
   padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.06)}
 .ch.bad{color:var(--r);background:rgba(224,86,91,.14)}
-.hcash{text-align:right}
+.hcash{text-align:right;grid-column:3;grid-row:2/span 2;line-height:1.2}
 
 /* stat strip */
 /* The row sits below the menu button, so it takes back the room #hdr keeps

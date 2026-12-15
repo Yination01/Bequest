@@ -4771,6 +4771,21 @@ t('every button is at least 44 px, or the area that takes the tap is', () => {
   return noArea.length ? 'keeps a small box and does not grow the tap area: ' + noArea.join(', ') : true;
 });
 
+t('the chips of the top block run under the money and to the right edge', () => {
+  // The chips sat in the column between the picture and the money. With a
+  // large sum and four chips they took four lines on a 320 px phone.
+  const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8');
+  const rule = sel => (css.match(new RegExp('(?:^|\\n)' + sel.replace(/\./g, '\\.') + '\\{[^}]*\\}', 'g')) || []).join(' ');
+  if (!/display:grid/.test(rule('.hero')) || !/gap:0 /.test(rule('.hero'))) return 'the top row is not a grid without a gap between its lines';
+  if (!/display:contents/.test(rule('.hinfo'))) return 'the box around the name still holds the chips';
+  if (!/grid-column:2\/-1/.test(rule('.chips'))) return 'the chips do not reach the last column';
+  // a name with one very long word ran under the money and off the screen
+  if (!/grid-column:2\/-1/.test(rule('.hname'))) return 'the name does not have a line of its own';
+  if (!/overflow-wrap:anywhere/.test(rule('.hname'))) return 'a long word in the name does not break';
+  const back = r => (rule(r).match(/margin-right:(-[\d.]+px)/) || [])[1];
+  return back('.chips') && back('.chips') === back('.statrow') ? true : 'the chips do not end where the six numbers end';
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {
