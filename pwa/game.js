@@ -143,7 +143,7 @@ function deleteLocalSave(slotNum){
   });
 }
 function clearAllTestData(){
-  confirmDo('Wipe all local data?', 'This will delete ALL local saves, achievements, and stats for a completely clean testing environment. This cannot be undone.', ()=>{
+  confirmDo('Erase everything?', 'Every save, achievement and record on this phone will be deleted. This cannot be undone.', ()=>{
     try {
       for(let i=1; i<=SLOTS; i++) localStorage.removeItem(slotKey(i));
       localStorage.removeItem(SAVE_KEY);
@@ -156,7 +156,7 @@ function clearAllTestData(){
     S = null;
     META = {lives:0, lp:0, ach:{}, done:{}, eggs:{}, rec:{}, countriesPlayed:{}, perks:{}, tipsOff:false, premium:{plus:false, lifetime:false, protoUnlocked:false}};
     toTitle();
-    popupOK('Reset Complete', 'All local save data and progress have been wiped.');
+    popupOK('Everything is erased', 'Every save, achievement and record on this phone is gone.');
   });
 }
 function refreshCurrentPage(){
@@ -167,7 +167,7 @@ function refreshCurrentPage(){
   } else {
     renderTitle();
   }
-  popupOK('Refreshed', 'Page and state have been refreshed.');
+  popupOK('Refreshed', 'This page was drawn again.');
 }
 function reloadApp(){
   if(S) save();
@@ -4753,7 +4753,7 @@ function viewSettings(){
     </button>
     ${sOn?`<div class="hsub dim" style="margin:10px 0 6px">Volume</div><div class="grid3">${[['0.25','Quiet'],['0.5','Low'],['0.7','Normal'],['1','Loud']].map(([v,n])=>`<button class="mini vol-btn ${Math.abs(soundCfg().vol-parseFloat(v))<0.04?'on':''}" data-vol="${v}" onclick="setVolume(${v})">${n}</button>`).join('')}</div>`:''}</div>
     <div class="card"><div class="ct">Save and transfer</div>
-      <div class="hsub dim mb">Local save data for testing and offline play. Autosave updates after every decision.</div>
+      <div class="hsub dim mb">Your life is kept on this phone and saved after every decision. No connection is needed.</div>
       ${S ? `
         <div class="save-status-box">
           <div class="save-status-title"><b>Current Life:</b> ${esc(S.name)}, Age ${S.age}</div>
@@ -4768,17 +4768,17 @@ function viewSettings(){
         <div class="hsub dim">No character currently active in memory.</div>
       `}
       <button class="row" onclick="setMore('save')"><div><div class="rn">Saves and backup</div><div class="hsub dim">Manage slots, export, import and sync</div></div><i>›</i></button>
-      <button class="row danger" onclick="clearAllTestData()"><div><div class="rn">Wipe all test data</div><div class="hsub dim">Reset all slots, records, and achievements for a fresh run</div></div><i>✕</i></button>
+      <button class="row danger" onclick="clearAllTestData()"><div><div class="rn">Erase everything</div><div class="hsub dim">Every save, record and achievement on this phone</div></div><i>✕</i></button>
     </div>
-    <div class="card"><div class="ct">Refresh & Diagnostics</div>
-      <div class="hsub dim mb">Re-render the interface in-place or reload the application if something is unresponsive.</div>
+    <div class="card"><div class="ct">If something is stuck</div>
+      <div class="hsub dim mb">Draw this page again, or start the game again. Your life is saved first.</div>
       <div class="grid2">
         <button class="btn mini" onclick="refreshCurrentPage()">⟳ Refresh page</button>
         <button class="btn mini" onclick="reloadApp()">🔄 Reload app</button>
       </div>
     </div>
     <div class="card"><div class="ct">Problem reports</div><div class="hsub dim mb">Reports stay on this device and contain no names or saves.</div>
-      <button class="row" onclick="setCrashOptIn(${crashOptIn()?'false':'true'})" data-switch="${crashOptIn()?'on':'off'}"><div><div class="rn">Allow reports to be sent</div><div class="hsub dim">${crashOptIn()?'Allowed · no destination is configured':'Off · nothing leaves this device'}</div></div><i>${crashOptIn()?'✓':'○'}</i></button>
+      <button class="row" onclick="setCrashOptIn(${crashOptIn()?'false':'true'})" data-switch="${crashOptIn()?'on':'off'}"><div><div class="rn">Allow reports to be sent</div><div class="hsub dim">${crashOptIn()?'Allowed · sending is not built yet, so nothing leaves this device':'Off · nothing leaves this device'}</div></div><i>${crashOptIn()?'✓':'○'}</i></button>
       ${crashLog().length?`<button class="row" onclick="crashScreen()"><div><div class="rn">See the last problem</div><div class="hsub dim">${crashLog().length} recorded</div></div><i>›</i></button><button class="row" onclick="crashClear();renderAll()"><div class="rn">Delete reports</div><i>›</i></button>`:'<div class="hsub dim">Nothing has gone wrong so far.</div>'}</div>
     <div class="card"><div class="ct">Game</div>
       <button class="row" onclick="setMore('help')"><div><div class="rn">Tutorial and tips</div><div class="hsub dim">Replay or change tutorial guidance</div></div><i>›</i></button>
@@ -4882,7 +4882,7 @@ function renderTitle(){
     `}
     <div class="meta">${META.lives} lives · ${META.lp} Legacy Points<br>
       ${Object.keys(META.ach).length}/${ACHIEVEMENTS.length} achievements · ${Object.keys(META.done).length}/${CHALLENGES.length} challenges</div>
-    <div class="note">Prototype build${Object.keys(META.eggs||{}).length?` \u00b7 ${Object.keys(META.eggs).length}/${EGGS.length} found`:''}</div></div>`;
+    <div class="note">Early version${Object.keys(META.eggs||{}).length?` \u00b7 ${Object.keys(META.eggs).length}/${EGGS.length} found`:''}</div></div>`;
 }
 let CREATE={name:'',gender:'',country:'',typed:false,diff:'normal',mods:null,showCompare:false,showCustom:false};
 function showCreate(){ app().dataset.screen='create'; renderCreate(); }

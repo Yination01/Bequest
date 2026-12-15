@@ -4891,6 +4891,42 @@ t('the title does not offer to continue a life that has ended', () => {
   } finally { global.document.getElementById = real; G.newGame({}); G.save(); }
 });
 
+t('Settings and the title speak to a player, not to a tester', () => {
+  // Settings said "Local save data for testing", "Wipe all test data" and
+  // "Re-render the interface in-place"; the title said "Prototype build".
+  const tester = /\btest(s|ing|er)?\b|re-render|in-place|the application|unresponsive|diagnostic|environment|in memory|prototype|is configured|\bstate\b|wiped?\b/i;
+  const bad = (where, text) => { const m = String(text).replace(/<[^>]+>/g, ' ').match(tester); return m ? where + ' says "' + m[0] + '"' : ''; };
+  const real = global.document.getElementById, els = {}, auto = G.AUTOCONFIRM;
+  global.document.getElementById = id => els[id] || (els[id] = stub());
+  try {
+    G.newGame({}); G.S.moreView = 'settings';
+    let page = G.viewMore(), why = bad('the Settings page', page);
+    if (why) return why;
+    if (!/onclick="clearAllTestData\(\)"/.test(page) || !/onclick="refreshCurrentPage\(\)"/.test(page) || !/onclick="reloadApp\(\)"/.test(page)) return 'a control of the Settings page is gone';
+    if (!/Off \u00b7 nothing leaves this device/.test(page)) return 'the reports switch no longer says that nothing leaves the device';
+    G.setCrashOptIn(true); page = G.viewMore(); G.setCrashOptIn(false);
+    const on = (page.match(/Allowed \u00b7 ([^<]*)</) || [])[1];
+    if (!on) return 'the reports switch, switched on, no longer says "Allowed"';
+    if (!/nothing leaves/.test(on) || bad('x', on)) return 'the reports switch, switched on, says: ' + on;
+    G.AUTOCONFIRM = false; G.LASTPOP = null; G.clearAllTestData();
+    if (!G.LASTPOP || G.LASTPOP.type !== 'D') return 'erasing everything no longer asks first';
+    if ((why = bad('the question before erasing', G.LASTPOP.title + ' ' + G.LASTPOP.text))) return why;
+    if (!/cannot be undone/.test(G.LASTPOP.text)) return 'the question before erasing no longer says that it cannot be undone';
+    G.LASTPOP = null; G.refreshCurrentPage();
+    if ((why = bad('the answer of "Refresh page"', G.LASTPOP ? G.LASTPOP.title + ' ' + G.LASTPOP.text : ''))) return why;
+    G.save(); G.renderTitle();
+    if ((why = bad('the title', (els['screen-title'] || {}).innerHTML || ''))) return why;
+    // and the control itself: it erases, and says so in a player's words
+    const meta = JSON.stringify(G.META), store = Object.assign({}, localStorage._d);
+    try {
+      G.AUTOCONFIRM = true; G.LASTPOP = null; G.clearAllTestData();
+      if (G.currentSaveInfo() || G.S !== null) return '"Erase everything" left a life behind';
+      if (!G.LASTPOP || !/erased/i.test(G.LASTPOP.title)) return 'after erasing, the game no longer says that everything is erased';
+      return bad('the answer after erasing', G.LASTPOP.title + ' ' + G.LASTPOP.text) || true;
+    } finally { Object.assign(G.META, JSON.parse(meta)); localStorage._d = store; }
+  } finally { global.document.getElementById = real; G.AUTOCONFIRM = auto; G.newGame({}); G.save(); }
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {
