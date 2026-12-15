@@ -99,13 +99,6 @@ function pressAll(html){
   while ((m = re.exec(html))) { n++; try { new Function('G', 'with(G){' + m[1] + '}')(G); } catch (e) {} }
   return n;
 }
-/* The top block as the player sees it. renderHeader() writes into #hdr. */
-function headerHTML(){
-  const real = global.document.getElementById, hdr = stub();
-  global.document.getElementById = id => id === 'hdr' ? hdr : stub();
-  try { G.renderHeader(); } finally { global.document.getElementById = real; }
-  return hdr.innerHTML;
-}
 /* Many tests are about ordinary life. Prison replaces the activity list and
    short-circuits jobLocked(), so those tests need a subject who is free. */
 /* Cheap subject for tests that only care about state, not history. */
