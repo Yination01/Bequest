@@ -578,6 +578,13 @@ i.dim2{font-style:normal;font-size:11px;color:var(--dim);font-weight:700}
 /* isolate menu and settings from main game shell */
 #app[data-tab="more"] #agewrap{display:none}
 #app[data-tab="more"] .nav button.on{color:var(--mut);background:none}
+/* On a menu page the top block is one line: the name and the money. */
+#app[data-tab="more"] #hdr .avwrap,#app[data-tab="more"] #hdr .hjob,#app[data-tab="more"] #hdr .hloc,
+#app[data-tab="more"] #hdr .chips,#app[data-tab="more"] #hdr .hsub,#app[data-tab="more"] #hdr .statToggle,
+#app[data-tab="more"] #hdr .statrow{display:none}
+#app[data-tab="more"] #hdr .hero{grid-template-columns:minmax(0,1fr) auto;min-height:44px}
+#app[data-tab="more"] #hdr .hname{grid-column:1}
+#app[data-tab="more"] #hdr .hcash{grid-column:2;grid-row:1}
 
 /* age-gated tiles */
 .hub.locked{opacity:.42;filter:grayscale(.55);background:rgba(14,21,36,.6)}

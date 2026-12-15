@@ -4476,6 +4476,7 @@ function openMenuPage(v){
   closeMenu();
   if(!S)return;
   S.moreView=v;
+  if(S.statsOpen)toggleStats();   // a menu page has no "Show details" to close the sheet with
   setTab('more');
 }
 function setMore(v){ if(!S)return; S.moreView=v; renderTab('more'); }
