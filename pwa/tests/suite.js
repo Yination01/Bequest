@@ -4857,6 +4857,21 @@ t('a typed name has a limit, and no name the game makes is cut by it', () => {
   } finally { global.document.getElementById = real; }
 });
 
+t('a retired person is not said to be working', () => {
+  // A person's page read "works as a server" and, three items on, "retired".
+  G.newGame({});
+  const n = G.S.npcs.find(x => x.alive);
+  if (!n) return 'no person to look at';
+  const page = own => { n.own = own; G.S.person = n.id; const h = G.viewPeople(); G.S.person = null; return h; };
+  const done = page({ job: 'Server', retired: true, kids: 2 });
+  if (/works as/.test(done)) return 'a retired person still "works as"';
+  if (!/worked as a server/.test(done) || !/retired/.test(done)) return 'the page no longer says what the person did, or that they retired';
+  const busy = page({ job: 'Server', kids: 2 });
+  if (!/works as a server/.test(busy) || /retired|worked as/.test(busy)) return 'a person with a job is no longer said to work';
+  const idle = page({ retired: true });
+  return /work(s|ed) as/.test(idle) ? 'a retired person who never had a job is given one' : true;
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {

@@ -3545,7 +3545,7 @@ function doPersonAction(id,actId){
 }
 function personPage(n){
   const P=personality(n.pers), o=n.own||{};
-  const story=[o.job?('works as a '+o.job.toLowerCase()):null,
+  const story=[o.job?((o.retired?'worked':'works')+' as a '+o.job.toLowerCase()):null,
     o.married?('married'+(o.partner?' to '+esc(o.partner):'')):(o.partner?('seeing '+esc(o.partner)):null),
     o.kids?(o.kids+' child'+(o.kids>1?'ren':'')):null,
     o.edu>=3?'went to university':null,
