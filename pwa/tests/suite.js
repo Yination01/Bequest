@@ -4704,6 +4704,41 @@ t('the tabs are not dimmed on a menu page, where they still work', () => {
   return dim.length ? 'a rule dims the tabs on menu pages: ' + dim[0].trim().slice(0, 70) : true;
 });
 
+t('no text is set smaller than 11 px', () => {
+  // The names under the six numbers were 8 px, on every screen. An exception
+  // is named here with its reason, so that a new small size cannot slip in.
+  const FLOOR = 11, allowed = [
+    [/data-text="s"/, 10],       // the player chose Small text in Settings
+    [/^\.stat \.sl$/, 9]         // six names in one row: 9 px on a 320 px phone, 11 px from 386 px up
+  ];
+  const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8'), bad = [];
+  (css.match(/[^{}]+\{[^{}]*\}/g) || []).forEach(r => {
+    const sel = r.split('{')[0].trim();
+    (r.match(/font-size\s*:\s*[^;}]+/g) || []).forEach(d => {
+      const px = (d.match(/[\d.]+(?=px)/g) || []).map(Number);
+      const floor = (allowed.find(a => a[0].test(sel)) || [0, FLOOR])[1];
+      if (!px.length) bad.push(sel.slice(0, 40) + ' has a size that is not in px');
+      else if (Math.min(...px) < floor) bad.push(sel.slice(0, 40) + ' ' + Math.min(...px) + 'px');
+    });
+  });
+  (SRC.match(/font-size\s*:\s*[\d.]+px/g) || []).forEach(d => { if (parseFloat(d.split(':')[1]) < FLOOR) bad.push('inline ' + d); });
+  return bad.length ? bad.length + ' sizes under ' + FLOOR + ' px, e.g. ' + bad.slice(0, 3).join('; ') : true;
+});
+t('the six numbers of the top block shrink to the screen and use its whole width', () => {
+  // The row kept clear of the menu button, which sits far above it, and its
+  // columns could not get narrower than their names. With larger text the
+  // sixth number ran off the right edge.
+  const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8');
+  const row = (css.match(/\.statrow\{[^}]*\}/g) || []).join(' ');
+  if (!/grid-template-columns\s*:\s*repeat\(6,\s*minmax\(0/.test(row)) return 'the columns cannot get narrower than their names';
+  // top right bottom left: the last three are plain lengths
+  const pad = ((css.match(/#hdr\{padding:[^;}]*/g) || []).pop() || '').trim().split(/\s+/).slice(-3).map(parseFloat);
+  const right = pad[0], left = pad[2];
+  const back = parseFloat((row.match(/margin-right\s*:\s*(-?[\d.]+)px/) || [0, 0])[1]);
+  if (!(right > 0 && left > 0)) return 'could not read the padding of the top block';
+  return right + back === left ? true : 'the row stops ' + (right + back) + ' px short of the right edge and ' + left + ' px short of the left';
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {
