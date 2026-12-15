@@ -471,11 +471,13 @@ i.dim2{font-style:normal;font-size:11px;color:var(--dim);font-weight:700}
 .plushero.on{background:linear-gradient(145deg,#1d3a2e,#152a22);border-color:#2f6b52}
 .prices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:13px}
 .pricecard{padding:11px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);
-  color:var(--tx);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+  color:var(--tx);display:flex;flex-direction:column;gap:2px;align-items:center;line-height:normal}
 .pricecard b{font-size:15px}
 .pricecard span{font-size:10px;color:var(--mut)}
 .pricecard i{font-size:9px;color:var(--am);font-style:normal}
 .pricecard.best{border-color:var(--am);background:rgba(240,166,60,.1)}
+.soon{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--am);
+  border:1px solid rgba(240,166,60,.55);border-radius:6px;padding:1px 6px;margin-right:4px;white-space:nowrap}
 .tick{font-size:13px;padding:5px 0;border-bottom:1px solid rgba(34,48,77,.5)}
 .tick:last-child{border-bottom:0}
 .tick.free{color:var(--tx)}

@@ -6,8 +6,6 @@
 <title>Bequest</title>
 <meta name="theme-color" content="#080c16">
 <meta name="description" content="Bequest — a grounded life simulator. One year at a time.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADqUlEQVR4nO3dy23jWBBAUXowCy+8NjqFyavD6rwmhcnCs+kGBEGSKYn61T1nb4CvWPcRhhd+e//4/Fog6q9HPwA8kgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKT9/egHqPjv1z9n/8yPn//e4EnY9fb+8fn16IeY5pJlX0sU2xLARm659MeI4XoCuNIjFn+fEC4ngAs9w+LvE8L5BHCmZ1z8fUJYTwArvcLi7xPC9/wdYIVXXP5led3nvidfgBMmLZCvwWG+AEdMWv5lmXeerQjggKnLMvVc1xDAnulLMv185xLAjspyVM65hgB+qy1F7bzHCGDpLkP13LvyAdSXoH7+dAD1l/9HeQ7ZAMov/ZDqPLIBwLJEA6jedt8pziUXQPEln6M2n1wAsCsVQO12u1RpTqkAYF8mgNKttoXKvDIBwCGJACq32dYKc0sEAMeMD6Bwi93S9PmNDwBOEQBpowOY/vm+l8lzHB0AfEcApAmANAGQNjaAyb+4PcLUeY4NANYQAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApI0NwD+G3tbUeY4NANYQAGkCIE0ApI0OYOovbvc2eY6jA4DvCIC08QFM/nzfw/T5jQ8ATkkEMP0Wu5XC3BIBwDGZAAq32ZYq88oEAIekAqjcatcqzSkVAOzLBVC63S5Rm08ugGXpveS1inNJBgB/ZAMo3nanVOeRDWBZui99X3kO6QCWpf3yl8X58wEsS3cJqufeJYDfastQO+8xAthRWYrKOdcQwJ7pyzH9fOcSwAFTl2Tqua4hgCOmLcu082zl7f3j8+vRD/HsXvmfRFv803wBVnjVJXrV574nX4AzvcLXwOKvJ4ALPWMIFv98ArjSM4Rg8S8ngI08IgSLfz0B3MAtY7D02xLAnVwShWW/PQGQ5u8ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDS/gcNzq0Dn8ra1AAAAABJRU5ErkJggg==">
@@ -485,11 +483,13 @@ i.dim2{font-style:normal;font-size:11px;color:var(--dim);font-weight:700}
 .plushero.on{background:linear-gradient(145deg,#1d3a2e,#152a22);border-color:#2f6b52}
 .prices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:13px}
 .pricecard{padding:11px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);
-  color:var(--tx);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+  color:var(--tx);display:flex;flex-direction:column;gap:2px;align-items:center;line-height:normal}
 .pricecard b{font-size:15px}
 .pricecard span{font-size:10px;color:var(--mut)}
 .pricecard i{font-size:9px;color:var(--am);font-style:normal}
 .pricecard.best{border-color:var(--am);background:rgba(240,166,60,.1)}
+.soon{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--am);
+  border:1px solid rgba(240,166,60,.55);border-radius:6px;padding:1px 6px;margin-right:4px;white-space:nowrap}
 .tick{font-size:13px;padding:5px 0;border-bottom:1px solid rgba(34,48,77,.5)}
 .tick:last-child{border-bottom:0}
 .tick.free{color:var(--tx)}
@@ -12596,11 +12596,12 @@ function viewPlus(){
       never advantage in a story.</div>
     ${on?`<div class="hardnote">\u2713 Active${META.premium.lifetime?' \u00b7 Lifetime':''}</div>`:`
     <div class="prices">
-      <button class="pricecard" onclick="buyPlus('monthly')"><b>$2.99</b><span>per month</span></button>
-      <button class="pricecard best" onclick="buyPlus('yearly')"><b>$14.99</b><span>per year</span>
-        <i>7-day trial \u00b7 save 58%</i></button>
-      <button class="pricecard" onclick="buyPlus('lifetime')"><b>$29.99</b><span>once, forever</span></button>
-    </div>`}
+      <div class="pricecard"><b>$2.99</b><span>per month</span></div>
+      <div class="pricecard best"><b>$14.99</b><span>per year</span>
+        <i>7-day trial \u00b7 save 58%</i></div>
+      <div class="pricecard"><b>$29.99</b><span>once, forever</span></div>
+    </div>
+    <div class="hardnote"><span class="soon">Coming soon</span> Purchases are not open yet. These are the planned prices.</div>`}
   </div>
   <div class="card"><div class="ct">Free forever</div>
     ${FREE.map(x=>`<div class="tick free">\u2713 ${x}</div>`).join('')}</div>
@@ -12613,22 +12614,7 @@ function viewPlus(){
   ${devUnlocked()?`<div class="card"><div class="ct">Prototype controls</div>
     <div class="hsub dim mb">Developer build. Not shown to players.</div>
     <button class="row" onclick="togglePlus()"><div><div class="rn">${on?'Switch Plus off':'Switch Plus on'}</div>
-      <div class="hsub dim">For testing both sides of the paywall</div></div><i>\u203a</i></button></div>`:''}
-  <div class="card">
-    <button class="row" onclick="popupOK('Restore','No previous purchases were found on this device.')">
-      <div class="rn">Restore purchases</div><i>\u203a</i></button></div>`;
-}
-function buyPlus(kind){
-  confirmDo('Confirm purchase',
-    kind==='lifetime'?'Unlock Bequest Plus forever for $29.99?'
-    :kind==='yearly'?'Start a 7-day free trial, then $14.99 per year?'
-    :'Subscribe for $2.99 per month?',()=>{
-    META.premium.plus=true;
-    if(kind==='lifetime')META.premium.lifetime=true;
-    META.premium.since=Date.now(); saveMeta();
-    popupOK('Thank you','Plus is active. Nothing in the story changed \u2014 only the conveniences.');
-    renderAll();
-  });
+      <div class="hsub dim">For testing both sides of the paywall</div></div><i>\u203a</i></button></div>`:''}`;
 }
 function devUnlocked(){ return !!(META.premium&&META.premium.protoUnlocked); }
 function togglePlus(){

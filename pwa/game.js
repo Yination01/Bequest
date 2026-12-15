@@ -4634,11 +4634,12 @@ function viewPlus(){
       never advantage in a story.</div>
     ${on?`<div class="hardnote">\u2713 Active${META.premium.lifetime?' \u00b7 Lifetime':''}</div>`:`
     <div class="prices">
-      <button class="pricecard" onclick="buyPlus('monthly')"><b>$2.99</b><span>per month</span></button>
-      <button class="pricecard best" onclick="buyPlus('yearly')"><b>$14.99</b><span>per year</span>
-        <i>7-day trial \u00b7 save 58%</i></button>
-      <button class="pricecard" onclick="buyPlus('lifetime')"><b>$29.99</b><span>once, forever</span></button>
-    </div>`}
+      <div class="pricecard"><b>$2.99</b><span>per month</span></div>
+      <div class="pricecard best"><b>$14.99</b><span>per year</span>
+        <i>7-day trial \u00b7 save 58%</i></div>
+      <div class="pricecard"><b>$29.99</b><span>once, forever</span></div>
+    </div>
+    <div class="hardnote"><span class="soon">Coming soon</span> Purchases are not open yet. These are the planned prices.</div>`}
   </div>
   <div class="card"><div class="ct">Free forever</div>
     ${FREE.map(x=>`<div class="tick free">\u2713 ${x}</div>`).join('')}</div>
@@ -4651,22 +4652,7 @@ function viewPlus(){
   ${devUnlocked()?`<div class="card"><div class="ct">Prototype controls</div>
     <div class="hsub dim mb">Developer build. Not shown to players.</div>
     <button class="row" onclick="togglePlus()"><div><div class="rn">${on?'Switch Plus off':'Switch Plus on'}</div>
-      <div class="hsub dim">For testing both sides of the paywall</div></div><i>\u203a</i></button></div>`:''}
-  <div class="card">
-    <button class="row" onclick="popupOK('Restore','No previous purchases were found on this device.')">
-      <div class="rn">Restore purchases</div><i>\u203a</i></button></div>`;
-}
-function buyPlus(kind){
-  confirmDo('Confirm purchase',
-    kind==='lifetime'?'Unlock Bequest Plus forever for $29.99?'
-    :kind==='yearly'?'Start a 7-day free trial, then $14.99 per year?'
-    :'Subscribe for $2.99 per month?',()=>{
-    META.premium.plus=true;
-    if(kind==='lifetime')META.premium.lifetime=true;
-    META.premium.since=Date.now(); saveMeta();
-    popupOK('Thank you','Plus is active. Nothing in the story changed \u2014 only the conveniences.');
-    renderAll();
-  });
+      <div class="hsub dim">For testing both sides of the paywall</div></div><i>\u203a</i></button></div>`:''}`;
 }
 function devUnlocked(){ return !!(META.premium&&META.premium.protoUnlocked); }
 function togglePlus(){

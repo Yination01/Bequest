@@ -51,7 +51,7 @@ module.exports={
     newGame,ageUp,ACTS,doAct,npcAct,reqOk,evWeight,CRASH_KEY,crashSink,crashOptIn,setCrashOptIn,crashContext,crashLog,crashClear,recordCrash,softFail,crashReportText,crashSummary,crashScreen,installCrashHandlers,noteAct,notePopup,moneyBand,healthSystem,healthMigrate,condCost,waitYears,treatJoin,treatPrivate,seeSpecialist,doRehab,applyTreatment,tickHealth,healthCard,ASSETS,ASSET,investBirth,investMigrate,holdingsValue,holdingOf,tickInvest,investBuy,investSell,investPick,spread,moneyInvest,tok,findNPC,makeCast,withCast,nameList,COUNSEL,COUNSEL_BY,courtMigrate,counselCost,openCase,evidenceWord,courtPlead,courtCounsel,courtResolve,courtAppeal,courtFinish,courtSheet,renderPopup,SUBJECTS,SUBJECT,SCHOOL_START,OPTIONS_AGE,SCHOOL_END,DEGREE_BAR,schoolBirth,schoolMigrate,subjectsActive,subjectsTaken,subjectGrade,bestSubjects,tickSubjects,gpaFrom,optionPool,chooseOptions,degreeOpen,degreesOpenTo,degreeBlockedBy,schoolLeavingSkills,studySubject,studyPick,subjectsCard,partner,anyOf,ledger,ledgerTotal,pickFrom,chooseFrom,toggleStats,tickHabits,TRACKS,TRACK,TRACK_RANK,tickTrack,orient,canRomance,partnerGender,addPet,petsAlive,tickPets,diminish,actionsPerYear,randomAct,randomCrime,crimeConfirm,gotoGroup,setTab,setMore,toggleMenu,closeMenu,openMenuPage,gameBack,bindNativeBack,applyJobId,quitHabit,startHabit,lowerDiff,exportSave,importSave,cloudPush,cloudPull,setCloud,validSlot,cloudMergeMeta,saveToSlot,loadSlot,deleteSlot,pickChoice,fateChoice,closePopup,cdo,continueAs,toTitle,showCreate,startLife,rnd,setDiff,setKnob,resetKnobs,countryChanged,applyJob,jobEligible,jobLocked,tryPromote,doCrime,netWorth,buy,fin,
     afford,charge,payFor,potList,potTotal,potOf,potName,bank,bankHistory,noteBank,visitEveryone,viewCareer,    checkAch,die,finalChallenges,drain,resolveChoice,confirmDo,popupOK,doAct,buy,save,load,slotInfo,saveToSlot,loadSlot,
     viewLife,viewActs,viewPeople,viewMoney,viewMore,viewStats,renderHeader,renderTitle,renderCreate,
-    rnd,countryChanged,startLife,workPenalty,migrate,isPlus,HOUSING,HOME,FOOD,FOODTIER,livingEffect,PROPERTY_TYPES,PROP,VEHICLES,VEH,BUSINESSES,BIZ,BIZ_UPGRADES,condWord,propPrice,vehPrice,buyProperty,sellProperty,toggleLet,makeHome,repairProperty,buyVehicle,sellVehicle,serviceVehicle,startBusiness,hireStaff,upgradeBusiness,sellBusiness,moneyPropertyMarket,moneyVehicles,moneyBusinesses,propertyEquity,vehicleValue,businessValue,SUBS,SUB,CARDS,CARD,householdSize,billsFor,livingFloor,livingRatio,livingTarget,tickLiving,payBills,setHome,setFood,toggleSub,toggleAutopay,applyCard,payCard,autopayOn,autopayAllowed,autopayFree,autopayBounces,payBillsNow,payOverdueNow,payArrears,arrPlanAmount,startArrPlan,cancelArrPlan,tickArrears,tickBills,moneyLiving,moneyCards,openSection,closeSection,openMoney,closeMoney,openPerson,closePerson,setTextSize,applyTextSize,setJobFilter,doAgeUp,PERKS,PERK,GOAL_POOL,marketRefresh,marketView,findListing,makeOffer,buyListing,listingName,listingDetail,haggleOutcome,SELLERS,SELLER,MOTIVES,financeTotal,financeTick,openListing,closeListing,buyPerk,checkGoals,viewShop,viewGoals,doPersonAction,personActions,personPage,PERSON_ACTIONS,LEISURE,DEGREES,DEGREE,moneyShop,moneyOverview,moneyBanking,moneyCareers,actionsPerYear,moneyProperty,SHOP_MIN_AGE,reachAllowance,hasItem,hasSub,nextMilestone,groupMeta,buyV8,findEgg,hasEgg,eggTick,tapLogo,setCapsule,EGGS,EGG,EGG_TIERS,EGG_UNLOCKS,sonderLife,requirePlus,buyPlus,togglePlus,devUnlocked,i18nKey,T,setLocale,currentLocale,trackMissing,missingStrings,localiseData,pseudoLocale,variant,avatarSVG,avatarMini,avatarWorth,avatarWealthTier,avatarAiling,a11ySyncTabs,a11ySwitches,a11yAgeHint,say,a11yDialogOpen,a11yDialogClose,a11yInit,CODE_GRANTS,codeHash,makeCode,readCode,redeemCode,broadcast,setBroadcast,dismissBroadcast,broadcastCard,forceEvent,clearForced,takeForced,flagSave,saveFlag,rewindYear,secondChance,viewPlus,SFX,NOTE,HAPTIC,sfx,cue,haptic,eulogy,eulogyOpening,eulogyWork,eulogyPeople,eulogyEstate,eulogyClose,eName,eKin,eNum,eList,ePron,eulogyEstateFrom,eOrd,showDeath,renderDeath,toggleDeathStats,HEIRLOOMS,HEIRLOOM,heirloomValue,heirloomAge,heirloomLine,willBirth,willMigrate,willAssets,willHeirs,willHeir,willFee,willShareTotal,willCanWrite,willSetShare,willEven,willSetGift,willCut,willSetMain,willMainGuess,willWrite,willTell,willLeak,heirloomOffer,commissionHeirloom,settleEstate,settlementFor,willView,willDeathBlock,wHash,wHashId,continueAs,soundCfg,soundOn,hapticsOn,setSound,setHaptics,setVolume,popupCue,bindTapSounds,audioCtx,COACH_TIPS,COACH_OPENING,coachTip,coachCard,coachSeen,coachMark,coachDismiss,coachReplay,coachOpeningDue,openingShow,openingSkipPrompt,openingDone,coachSetTips,offerDirectDebit,viewStats,viewSettings,viewHelp,viewMenu,confirmBuyListing,confirmStartBusiness,promptExitGame,dismissExitPrompt,confirmExitGame,currentSaveInfo,saveGameLocally,deleteLocalSave,clearAllTestData,refreshCurrentPage,reloadApp,
+    rnd,countryChanged,startLife,workPenalty,migrate,isPlus,HOUSING,HOME,FOOD,FOODTIER,livingEffect,PROPERTY_TYPES,PROP,VEHICLES,VEH,BUSINESSES,BIZ,BIZ_UPGRADES,condWord,propPrice,vehPrice,buyProperty,sellProperty,toggleLet,makeHome,repairProperty,buyVehicle,sellVehicle,serviceVehicle,startBusiness,hireStaff,upgradeBusiness,sellBusiness,moneyPropertyMarket,moneyVehicles,moneyBusinesses,propertyEquity,vehicleValue,businessValue,SUBS,SUB,CARDS,CARD,householdSize,billsFor,livingFloor,livingRatio,livingTarget,tickLiving,payBills,setHome,setFood,toggleSub,toggleAutopay,applyCard,payCard,autopayOn,autopayAllowed,autopayFree,autopayBounces,payBillsNow,payOverdueNow,payArrears,arrPlanAmount,startArrPlan,cancelArrPlan,tickArrears,tickBills,moneyLiving,moneyCards,openSection,closeSection,openMoney,closeMoney,openPerson,closePerson,setTextSize,applyTextSize,setJobFilter,doAgeUp,PERKS,PERK,GOAL_POOL,marketRefresh,marketView,findListing,makeOffer,buyListing,listingName,listingDetail,haggleOutcome,SELLERS,SELLER,MOTIVES,financeTotal,financeTick,openListing,closeListing,buyPerk,checkGoals,viewShop,viewGoals,doPersonAction,personActions,personPage,PERSON_ACTIONS,LEISURE,DEGREES,DEGREE,moneyShop,moneyOverview,moneyBanking,moneyCareers,actionsPerYear,moneyProperty,SHOP_MIN_AGE,reachAllowance,hasItem,hasSub,nextMilestone,groupMeta,buyV8,findEgg,hasEgg,eggTick,tapLogo,setCapsule,EGGS,EGG,EGG_TIERS,EGG_UNLOCKS,sonderLife,requirePlus,togglePlus,devUnlocked,i18nKey,T,setLocale,currentLocale,trackMissing,missingStrings,localiseData,pseudoLocale,variant,avatarSVG,avatarMini,avatarWorth,avatarWealthTier,avatarAiling,a11ySyncTabs,a11ySwitches,a11yAgeHint,say,a11yDialogOpen,a11yDialogClose,a11yInit,CODE_GRANTS,codeHash,makeCode,readCode,redeemCode,broadcast,setBroadcast,dismissBroadcast,broadcastCard,forceEvent,clearForced,takeForced,flagSave,saveFlag,rewindYear,secondChance,viewPlus,SFX,NOTE,HAPTIC,sfx,cue,haptic,eulogy,eulogyOpening,eulogyWork,eulogyPeople,eulogyEstate,eulogyClose,eName,eKin,eNum,eList,ePron,eulogyEstateFrom,eOrd,showDeath,renderDeath,toggleDeathStats,HEIRLOOMS,HEIRLOOM,heirloomValue,heirloomAge,heirloomLine,willBirth,willMigrate,willAssets,willHeirs,willHeir,willFee,willShareTotal,willCanWrite,willSetShare,willEven,willSetGift,willCut,willSetMain,willMainGuess,willWrite,willTell,willLeak,heirloomOffer,commissionHeirloom,settleEstate,settlementFor,willView,willDeathBlock,wHash,wHashId,continueAs,soundCfg,soundOn,hapticsOn,setSound,setHaptics,setVolume,popupCue,bindTapSounds,audioCtx,COACH_TIPS,COACH_OPENING,coachTip,coachCard,coachSeen,coachMark,coachDismiss,coachReplay,coachOpeningDue,openingShow,openingSkipPrompt,openingDone,coachSetTips,offerDirectDebit,viewStats,viewSettings,viewHelp,viewMenu,confirmBuyListing,confirmStartBusiness,promptExitGame,dismissExitPrompt,confirmExitGame,currentSaveInfo,saveGameLocally,deleteLocalSave,clearAllTestData,refreshCurrentPage,reloadApp,
     get CREATE(){return CREATE}, set CREATE(v){CREATE=v},
     get LASTPOP(){return LASTPOP}, set LASTPOP(v){LASTPOP=v},
     get FIRED(){return FIRED}, set FIRED(v){FIRED=v},
@@ -91,6 +91,14 @@ function t(name, fn) {
 const section = s => console.log('\n\x1b[1m' + s + '\x1b[0m');
 const fresh = o => { G.newGame(o || {}); return G.S; };
 function ageTo(n){ let g=0; while(G.S.alive && G.S.age<n && g++<140) G.ageUp(); }
+/* A player pressing every control in a piece of rendered HTML, once each.
+   Returns how many controls there were. A handler that needs the real DOM
+   throws here and is skipped: the callers ask what a press CHANGED. */
+function pressAll(html){
+  const re = /on(?:click|change|input)="([^"]*)"/g; let m, n = 0;
+  while ((m = re.exec(html))) { n++; try { new Function('G', 'with(G){' + m[1] + '}')(G); } catch (e) {} }
+  return n;
+}
 /* Many tests are about ordinary life. Prison replaces the activity list and
    short-circuits jobLocked(), so those tests need a subject who is free. */
 /* Cheap subject for tests that only care about state, not history. */
@@ -870,19 +878,28 @@ t('extra save slots require Plus', () => {
   G.saveToSlot(3);
   return (blocked && G.S.slot === 3) ? true : 'slot gating not working';
 });
-t('buying Plus actually grants it, and can be switched off', () => {
-  // switching it off is a developer affordance now, not a player one, so the
-  // test has to say which build it is standing in. It also has to leave
-  // META clean: lifetime surviving this test made the next one compare two
-  // identical screens.
-  G.META.premium = { plus:false, lifetime:false, since:null, protoUnlocked:true };
-  G.AUTOCONFIRM = true; G.buyPlus('lifetime'); G.AUTOCONFIRM = null;
-  const on = G.isPlus() && G.META.premium.lifetime;
-  G.togglePlus();
-  const off = !G.isPlus();
+t('nothing a player can press in the store grants Plus', () => {
+  // The three price buttons set META.premium.plus after one confirm, with no
+  // payment anywhere. Until billing exists (ROADMAP 18) the prices are a
+  // list, not controls. The developer toggle has its own checks further down.
   G.META.premium = { plus:false, lifetime:false, since:null, protoUnlocked:false };
-  if (!on) return 'the purchase did not grant Plus';
-  if (!off) return 'the developer toggle did not revoke it';
+  fresh();
+  G.AUTOCONFIRM = true; pressAll(G.viewPlus()); G.AUTOCONFIRM = null;
+  const got = G.isPlus();
+  G.META.premium = { plus:false, lifetime:false, since:null, protoUnlocked:false };
+  return got ? 'a control in the store granted Plus and no payment happened' : true;
+});
+t('the store lists its prices and offers nothing to press', () => {
+  // a control that can only disappoint ("No previous purchases were found")
+  // is no better than one that gives the tier away
+  G.META.premium = { plus:false, lifetime:false, since:null, protoUnlocked:false };
+  fresh();
+  const html = G.viewPlus();
+  const cards = html.match(/<(\w+) class="pricecard[^>]*>[\s\S]*?<\/\1>/g) || [];
+  if (cards.length !== 3) return 'expected three prices, found ' + cards.length;
+  if (cards.some(c => !/\d/.test(c.replace(/<[^>]+>/g, '')))) return 'a price card shows no price';
+  if (/<button|<input|<a |on\w+=/.test(html)) return 'the store still offers a control: ' + (html.match(/<(?:button|input|a )[^>]*>|on\w+="[^"]*"/) || [''])[0].slice(0, 70);
+  if (!/class="[^"]*\bsoon\b/.test(html)) return 'nothing marks the prices as not yet on sale';
   return true;
 });
 t('a free player still gets one Second Chance per life', () => {
@@ -2014,7 +2031,7 @@ t('a player is never offered a button that grants the paid tier', () => {
   const html = G.viewPlus();
   if (/togglePlus/.test(html)) return 'the Plus toggle is on screen for a normal player';
   if (/Prototype controls/.test(html)) return 'the prototype card is on screen for a normal player';
-  if (!/Restore purchases/.test(html)) return 'the real purchase controls disappeared with it';
+  if (!/class="pricecard/.test(html)) return 'the price list disappeared with it';
   return true;
 });
 

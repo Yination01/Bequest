@@ -196,3 +196,21 @@ update each other and nothing can update them. The permanent keystore is committ
 and that has held from run 64 onward (verified on runs 64, 65 and 66). An install over run 61
 requires one uninstall, because that key no longer exists. After that, install-over is guaranteed
 by the pin, not by habit.
+
+# The December 2026 list: the owner's rulings, 2026-12-15
+
+A first look at v1.0.66 on phone sizes gave twelve points (the page with pictures was shown to the
+owner on 2026-12-15). The owner answered by questionnaire the same day. These rulings stand until
+the owner changes them.
+
+1. **Scope.** All twelve points are fixed, the broken ones first.
+2. **Bequest Plus is marked coming soon.** The three prices stay listed and are no longer controls.
+   There is no purchase until Google Play Billing exists (ROADMAP 18). The simulated purchase is
+   removed, because it gave the paid tier away after one confirm. "Restore purchases" is removed,
+   because it could only ever answer that nothing was found. The developer switch stays
+   (`bequest.dev` in localStorage, then the toggle on the store page).
+3. **Cloud sync is marked coming soon.** The card stays on the Saves page and says so. The sync
+   code box, the server box and the two buttons are removed. Backup to a file stays as it is.
+4. **The top block.** On menu pages it shrinks to one line with the name and the money. On the
+   four tabs it stays whole. The number that is cut at 320 px is fixed. The text size set on the
+   phone no longer changes the layout. The owner sees pictures before this goes in.
