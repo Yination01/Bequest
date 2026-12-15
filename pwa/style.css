@@ -561,7 +561,6 @@ i.dim2{font-style:normal;font-size:11px;color:var(--dim);font-weight:700}
 
 /* isolate menu and settings from main game shell */
 #app[data-tab="more"] #agewrap{display:none}
-#app[data-tab="more"] .nav button{opacity:.55}
 #app[data-tab="more"] .nav button.on{color:var(--mut);background:none}
 
 /* age-gated tiles */

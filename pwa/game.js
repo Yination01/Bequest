@@ -4479,6 +4479,8 @@ function openMenuPage(v){
   setTab('more');
 }
 function setMore(v){ if(!S)return; S.moreView=v; renderTab('more'); }
+/* Leaving a menu page goes back to the tab the player came from. */
+function closeMenuPage(){ setTab(LAST_PRIMARY||'life'); }
 function viewMore(){
   const v=S.moreView||'stats';
   const meta=MENU_PAGES.find(x=>x[0]===v)||MENU_PAGES[0];
@@ -4487,6 +4489,7 @@ function viewMore(){
   return `<div class="card secthead">
     <div class="secthead-bar">
       <button class="backbtn" onclick="toggleMenu()">\u2039 Menu</button>
+      <button class="backbtn" onclick="closeMenuPage()" aria-label="Close this page">Close \u2715</button>
     </div>
     <div class="secttitle">${meta[1]}</div><div class="hsub dim">${meta[2]}</div></div>`+body;
 }
@@ -5042,14 +5045,15 @@ function gameBack(){
     }
     return true;
   }
+  /* A menu page lies over whatever its tab left open, so it goes first. */
+  const t=app().dataset.tab||'life';
+  if(t==='more'){ closeMenuPage(); return true; }
   if(S&&S.person){ closePerson(); return true; }
   if(S&&S.section){ closeSection(); return true; }
   /* Money unwinds one level at a time: a listing, then its market, then the
      Money hub. It used to skip straight from a listing to out of Money. */
   if(S&&S.listing){ closeListing(); return true; }
   if(S&&S.msection){ closeMoney(); return true; }
-  const t=app().dataset.tab||'life';
-  if(t==='more'){ setTab(LAST_PRIMARY||'life'); return true; }
   if(t!=='life'){ setTab('life'); return true; }
   promptExitGame();
   return true;
