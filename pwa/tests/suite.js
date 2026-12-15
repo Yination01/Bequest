@@ -4603,6 +4603,28 @@ t('nothing leaves the device while cloud sync is not built', () => {
   return sent ? sent + ' request(s) left the device' : true;
 });
 
+t('skipping the tour ends it there and then', () => {
+  // Skip opened a question about later tips and left the tour armed. With the
+  // question still up, AGE UP brought the tour back at step 2 of 6.
+  const real = global.document.getElementById, modal = stub();
+  global.document.getElementById = id => id === 'modal' ? modal : stub();
+  G.META.tips = {}; G.META.tipsOff = false;
+  fresh();
+  G.openingShow(0);
+  const armed = !G.coachSeen('opening') && /modal-tour/.test(modal.className);
+  G.openingSkipPrompt();
+  const over = G.coachSeen('opening'), layer = modal.className;
+  const answers = (modal.innerHTML.match(/<button/g) || []).length;
+  global.document.getElementById = real;
+  G.META.tips = { opening: true };
+  if (!armed) return 'the tour did not start, so this proves nothing';
+  if (!over) return 'the tour is still armed while the question about later tips is open';
+  if (!/\bshow\b/.test(layer)) return 'the question about later tips is not shown';
+  if (/modal-tour/.test(layer)) return 'the question sits on the see-through tour layer, so the page under it stays live';
+  if (answers !== 2) return 'the question about later tips should have two answers, it has ' + answers;
+  return true;
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {

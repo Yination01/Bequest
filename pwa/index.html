@@ -7940,8 +7940,10 @@ function openingShow(i){
     </div></div>`;
 }
 function openingSkipPrompt(){
-  coachClearTarget();
-  const el=document.getElementById('modal'); el.className='modal show modal-tour tour-bottom';
+  /* Skip ends the tour here. What follows is an ordinary question, on the
+     ordinary layer, so nothing under it can be pressed until it is answered. */
+  coachClearTarget(); coachMark('opening');
+  const el=document.getElementById('modal'); el.className='modal show';
   el.innerHTML=`<div class="sheet tour-card"><div class="ptag">Tutorials</div><div class="ph">Keep helpful tips?</div>
     <div class="pb">Short tips normally appear later when school, work, bills and other systems first matter.</div>
     <div class="choices"><button class="choice ok" onclick="coachSetTips(true);openingDone()"><span>Keep later tips</span><i>\u203a</i></button>
