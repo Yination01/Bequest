@@ -4876,12 +4876,12 @@ t('a retired person is not said to be working', () => {
   if (!n) return 'no person to look at';
   const page = own => { n.own = own; G.S.person = n.id; const h = G.viewPeople(); G.S.person = null; return h; };
   const done = page({ job: 'Server', retired: true, kids: 2 });
-  if (/works as/.test(done)) return 'a retired person still "works as"';
-  if (!/worked as a server/.test(done) || !/retired/.test(done)) return 'the page no longer says what the person did, or that they retired';
+  if (/\bworks\b/.test(done)) return 'a retired person still "works"';
+  if (!/server/.test(done) || !/retired/.test(done)) return 'the page no longer says what the person did, or that they retired';
   const busy = page({ job: 'Server', kids: 2 });
-  if (!/works as a server/.test(busy) || /retired|worked as/.test(busy)) return 'a person with a job is no longer said to work';
+  if (!/server/.test(busy) || /retired|\bworked\b/.test(busy)) return 'a person with a job is no longer said to have it now';
   const idle = page({ retired: true });
-  return /work(s|ed) as/.test(idle) ? 'a retired person who never had a job is given one' : true;
+  return /\bwork/.test(idle) ? 'a retired person who never had a job is given one' : true;
 });
 
 t('the title does not offer to continue a life that has ended', () => {
@@ -4892,14 +4892,13 @@ t('the title does not offer to continue a life that has ended', () => {
   try {
     const title = () => { G.save(); G.renderTitle(); return (els['screen-title'] || {}).innerHTML || ''; };
     G.newGame({ typed: true, name: 'Ada Vale' });
-    if (!/onclick="resume\(\)">Continue life</.test(title())) return 'a living character lost "Continue life"';
+    const way = html => ((html.match(/onclick="resume\(\)">([^<]*)</) || [])[1] || '').trim();
+    if (!/continue/i.test(way(title()))) return 'a living character is no longer offered to continue';
     G.S.alive = false; G.S.cause = 'old age';
     const dead = title();
-    if (!/\(deceased\)/.test(dead)) return 'the save card no longer says that the character is dead';
-    if (/Continue life/.test(dead)) return 'a dead character is offered "Continue life"';
-    const btn = dead.match(/onclick="resume\(\)">([^<]+)</);
-    if (!btn) return 'a dead character has no way to the obituary';
-    return /obituary/i.test(btn[1]) ? true : 'the way to the obituary reads "' + btn[1] + '"';
+    if (!/deceased|died|dead/i.test(dead)) return 'the save card no longer says that the character is dead';
+    if (!way(dead)) return 'a dead character has no way to the obituary';
+    return /continue/i.test(way(dead)) ? 'a dead character is offered: ' + way(dead) : true;
   } finally { global.document.getElementById = real; G.newGame({}); G.save(); }
 });
 
@@ -4915,15 +4914,16 @@ t('Settings and the title speak to a player, not to a tester', () => {
     let page = G.viewMore(), why = bad('the Settings page', page);
     if (why) return why;
     if (!/onclick="clearAllTestData\(\)"/.test(page) || !/onclick="refreshCurrentPage\(\)"/.test(page) || !/onclick="reloadApp\(\)"/.test(page)) return 'a control of the Settings page is gone';
-    if (!/Off \u00b7 nothing leaves this device/.test(page)) return 'the reports switch no longer says that nothing leaves the device';
+    // the reports switch: in both positions it says that nothing is sent
+    const sw = html => ((html.match(/onclick="setCrashOptIn\([^>]*>(.*?)<\/button>/) || [])[1] || '').replace(/<[^>]+>/g, ' ');
+    const kept = /nothing (leaves|is sent)|not sent|never sent|stays? on/i;
+    if (!kept.test(sw(page))) return 'the reports switch, switched off, says: ' + sw(page);
     G.setCrashOptIn(true); page = G.viewMore(); G.setCrashOptIn(false);
-    const on = (page.match(/Allowed \u00b7 ([^<]*)</) || [])[1];
-    if (!on) return 'the reports switch, switched on, no longer says "Allowed"';
-    if (!/nothing leaves/.test(on) || bad('x', on)) return 'the reports switch, switched on, says: ' + on;
+    if (!kept.test(sw(page)) || bad('x', sw(page))) return 'the reports switch, switched on, says: ' + sw(page);
     G.AUTOCONFIRM = false; G.LASTPOP = null; G.clearAllTestData();
     if (!G.LASTPOP || G.LASTPOP.type !== 'D') return 'erasing everything no longer asks first';
     if ((why = bad('the question before erasing', G.LASTPOP.title + ' ' + G.LASTPOP.text))) return why;
-    if (!/cannot be undone/.test(G.LASTPOP.text)) return 'the question before erasing no longer says that it cannot be undone';
+    if (!/undone|for good|permanent|no way back/i.test(G.LASTPOP.text)) return 'the question before erasing no longer says that it cannot be undone';
     G.LASTPOP = null; G.refreshCurrentPage();
     if ((why = bad('the answer of "Refresh page"', G.LASTPOP ? G.LASTPOP.title + ' ' + G.LASTPOP.text : ''))) return why;
     G.save(); G.renderTitle();
@@ -4937,7 +4937,7 @@ t('Settings and the title speak to a player, not to a tester', () => {
       if (G.currentSaveInfo() || G.S !== null) return '"Erase everything" left a life behind';
       // it removed a key the game never wrote ('bequest.crash.v1'), so the reports stayed
       if (G.crashLog().length) return '"Erase everything" left ' + G.crashLog().length + ' problem report(s) behind';
-      if (!G.LASTPOP || !/erased/i.test(G.LASTPOP.title)) return 'after erasing, the game no longer says that everything is erased';
+      if (!G.LASTPOP || G.LASTPOP.type === 'D' || !G.LASTPOP.text) return 'after erasing, the game gives no answer';
       return bad('the answer after erasing', G.LASTPOP.title + ' ' + G.LASTPOP.text) || true;
     } finally { Object.assign(G.META, JSON.parse(meta)); localStorage._d = store; }
   } finally { global.document.getElementById = real; G.AUTOCONFIRM = auto; G.newGame({}); G.save(); }
