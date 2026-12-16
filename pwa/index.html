@@ -12451,6 +12451,9 @@ function toggleMenu(){
   const el=document.getElementById('modal');
   if(!el)return;
   if(el.dataset.menu==='1' && el.classList.contains('show')) return closeMenu();
+  /* A popup that waits for an answer stays: the menu took its place and the
+     answer was never given. The tour and the obituary may be left, as before. */
+  if(el.classList.contains('show')&&!/modal-tour/.test(el.className)&&!(el.querySelector&&el.querySelector('.death')))return;
   if(!coachSeen('opening')) coachMark('opening');
   coachClearTarget();
   el.dataset.menu='1'; el.className='modal show modal-menu'; el.innerHTML=viewMenu();
@@ -13035,11 +13038,12 @@ function gameBack(){
       openingDone();
       return true;
     }
-    modal.className='modal';
-    if(modal.dataset){
-      delete modal.dataset.menu;
-      delete modal.dataset.exitPrompt;
-    }
+    /* Any other popup: Back takes the popup's own way out when it has one that
+       decides nothing (its Continue, or its Cancel). A question stays until it
+       is answered. The obituary may be left, as before. */
+    const out=modal.querySelector&&modal.querySelector('[onclick="closePopup()"],[onclick="cdo(0)"]');
+    if(out)out.click();
+    else if(!modal.querySelector||modal.querySelector('.death'))modal.className='modal';
     return true;
   }
   /* A menu page lies over whatever its tab left open, so it goes first. */

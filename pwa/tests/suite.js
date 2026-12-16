@@ -5007,6 +5007,46 @@ t('on a phone set to large text the game keeps its own text size', () => withApp
   } finally { if (was) G.META.textSize = was; else delete G.META.textSize; fresh(); }
 }));
 
+t('an open question stays until it is answered', () => {
+  // With an event question open, the menu button put the menu in its place and
+  // the phone's Back hid it. The answer was never given, and the popups that
+  // waited behind it were not shown.
+  const real = global.document.getElementById, tips = G.META.tips;
+  let pressed = '';
+  const modal = Object.assign(stub(), {
+    classList: { contains: c => (' ' + modal.className + ' ').indexOf(' ' + c + ' ') >= 0, add(){}, remove(){}, toggle(){} },
+    querySelector: sel => {            // enough of the real thing: ".death", or the first of the listed handlers that is on the sheet
+      if (sel === '.death') return /class="[^"]*\bdeath\b/.test(modal.innerHTML) ? {} : null;
+      const way = (sel.match(/onclick="[^"]+"/g) || []).find(h => modal.innerHTML.indexOf(h) >= 0);
+      return way ? { click(){ pressed = way.slice(9, -1); } } : null;
+    } });
+  const appEl = stub(); appEl.dataset.screen = 'game'; appEl.dataset.tab = 'life';
+  global.document.getElementById = id => id === 'modal' ? modal : id === 'app' ? appEl : stub();
+  const show = (html, layer) => { modal.className = 'modal show' + (layer || ''); modal.dataset = {}; modal.innerHTML = html; pressed = ''; };
+  const shown = () => /\bshow\b/.test(modal.className);
+  const ASK = '<div class="sheet"><button class="choice" onclick="pickChoice(\'x\',0)">a</button><button class="choice" onclick="pickChoice(\'x\',1)">b</button></div>';
+  try {
+    fresh();
+    show(ASK); G.toggleMenu();
+    if (modal.innerHTML !== ASK || modal.dataset.menu) return 'the menu button put the menu in the place of an open question';
+    G.gameBack();
+    if (modal.innerHTML !== ASK || !shown()) return 'Back removed an open question';
+    if (pressed) return 'Back answered an open question for the player: ' + pressed;
+    // a message: Back is its way on. A yes or no question: Back is its Cancel.
+    show('<div class="sheet"><button class="choice ok" onclick="closePopup()">on</button></div>'); G.gameBack();
+    if (pressed !== 'closePopup()') return 'Back on a message does not take its way on, so the popups behind it wait';
+    show('<div class="sheet"><button class="choice ok" onclick="cdo(1)">yes</button><button class="choice" onclick="cdo(0)">no</button></div>'); G.gameBack();
+    if (pressed !== 'cdo(0)') return 'Back on a yes or no question is not its "no": ' + (pressed || 'nothing pressed');
+    // as before: the menu opens during the tour and over the obituary, and Back leaves the obituary
+    show('<div class="sheet tour-card"></div>', ' modal-tour'); G.toggleMenu();
+    if (modal.dataset.menu !== '1') return 'the menu no longer opens during the tour';
+    show('<div class="sheet death"></div>'); G.toggleMenu();
+    if (modal.dataset.menu !== '1') return 'the menu no longer opens over the obituary';
+    show('<div class="sheet death"></div>'); G.gameBack();
+    return shown() ? 'Back no longer leaves the obituary' : true;
+  } finally { global.document.getElementById = real; G.META.tips = tips; }
+});
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {
