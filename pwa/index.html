@@ -7971,7 +7971,7 @@ function openingSkipPrompt(){
   const el=document.getElementById('modal'); el.className='modal show';
   el.innerHTML=`<div class="sheet tour-card"><div class="ptag">Tutorials</div><div class="ph">Keep helpful tips?</div>
     <div class="pb">Short tips normally appear later when school, work, bills and other systems first matter.</div>
-    <div class="choices"><button class="choice ok" onclick="coachSetTips(true);openingDone()"><span>Keep later tips</span><i>\u203a</i></button>
+    <div class="choices"><button class="choice ok" data-back onclick="coachSetTips(true);openingDone()"><span>Keep later tips</span><i>\u203a</i></button>
     <button class="choice" onclick="coachSetTips(false);openingDone()"><span>Turn off later tips</span><i>\u203a</i></button></div></div>`;
 }
 function coachSetTips(on){ META.tipsOff=!on; saveMeta(); if(S)renderAll(); }
@@ -13039,9 +13039,10 @@ function gameBack(){
       return true;
     }
     /* Any other popup: Back takes the popup's own way out when it has one that
-       decides nothing (its Continue, or its Cancel). A question stays until it
-       is answered. The obituary may be left, as before. */
-    const out=modal.querySelector&&modal.querySelector('[onclick="closePopup()"],[onclick="cdo(0)"]');
+       decides nothing (its Continue, its Cancel, or the answer marked
+       data-back). A question stays until it is answered. The obituary may be
+       left, as before. */
+    const out=modal.querySelector&&modal.querySelector('[onclick="closePopup()"],[onclick="cdo(0)"],[data-back]');
     if(out)out.click();
     else if(!modal.querySelector||modal.querySelector('.death'))modal.className='modal';
     return true;

@@ -5043,7 +5043,8 @@ t('an open question stays until it is answered', () => {
     classList: { contains: c => (' ' + modal.className + ' ').indexOf(' ' + c + ' ') >= 0, add(){}, remove(){}, toggle(){} },
     querySelector: sel => {            // enough of the real thing: ".death", or the first of the listed handlers that is on the sheet
       if (sel === '.death') return /class="[^"]*\bdeath\b/.test(modal.innerHTML) ? {} : null;
-      const way = (sel.match(/onclick="[^"]+"/g) || []).find(h => modal.innerHTML.indexOf(h) >= 0);
+      const way = (sel.match(/onclick="[^"]+"/g) || []).find(h => modal.innerHTML.indexOf(h) >= 0)
+        || (/\[data-back\]/.test(sel) && (modal.innerHTML.match(/<button[^>]* data-back[^>]*onclick="[^"]+"/) || [''])[0].replace(/^.*(?=onclick=)/, ''));
       return way ? { click(){ pressed = way.slice(9, -1); } } : null;
     } });
   const appEl = stub(); appEl.dataset.screen = 'game'; appEl.dataset.tab = 'life';
@@ -5063,6 +5064,9 @@ t('an open question stays until it is answered', () => {
     if (pressed !== 'closePopup()') return 'Back on a message does not take its way on, so the popups behind it wait';
     show('<div class="sheet"><button class="choice ok" onclick="cdo(1)">yes</button><button class="choice" onclick="cdo(0)">no</button></div>'); G.gameBack();
     if (pressed !== 'cdo(0)') return 'Back on a yes or no question is not its "no": ' + (pressed || 'nothing pressed');
+    // the question after "Skip tour" has an answer that changes nothing: Back is that answer, as before
+    G.openingSkipPrompt(); pressed = ''; G.gameBack();
+    if (!/coachSetTips\(true\)/.test(pressed)) return 'Back at the question after "Skip tour" does not keep the tips: ' + (pressed || 'nothing pressed');
     // as before: the menu opens during the tour and over the obituary, and Back leaves the obituary
     show('<div class="sheet tour-card"></div>', ' modal-tour'); G.toggleMenu();
     if (modal.dataset.menu !== '1') return 'the menu no longer opens during the tour';

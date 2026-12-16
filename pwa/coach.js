@@ -158,7 +158,7 @@ function openingSkipPrompt(){
   const el=document.getElementById('modal'); el.className='modal show';
   el.innerHTML=`<div class="sheet tour-card"><div class="ptag">Tutorials</div><div class="ph">Keep helpful tips?</div>
     <div class="pb">Short tips normally appear later when school, work, bills and other systems first matter.</div>
-    <div class="choices"><button class="choice ok" onclick="coachSetTips(true);openingDone()"><span>Keep later tips</span><i>\u203a</i></button>
+    <div class="choices"><button class="choice ok" data-back onclick="coachSetTips(true);openingDone()"><span>Keep later tips</span><i>\u203a</i></button>
     <button class="choice" onclick="coachSetTips(false);openingDone()"><span>Turn off later tips</span><i>\u203a</i></button></div></div>`;
 }
 function coachSetTips(on){ META.tipsOff=!on; saveMeta(); if(S)renderAll(); }

@@ -5048,9 +5048,10 @@ function gameBack(){
       return true;
     }
     /* Any other popup: Back takes the popup's own way out when it has one that
-       decides nothing (its Continue, or its Cancel). A question stays until it
-       is answered. The obituary may be left, as before. */
-    const out=modal.querySelector&&modal.querySelector('[onclick="closePopup()"],[onclick="cdo(0)"]');
+       decides nothing (its Continue, its Cancel, or the answer marked
+       data-back). A question stays until it is answered. The obituary may be
+       left, as before. */
+    const out=modal.querySelector&&modal.querySelector('[onclick="closePopup()"],[onclick="cdo(0)"],[data-back]');
     if(out)out.click();
     else if(!modal.querySelector||modal.querySelector('.death'))modal.className='modal';
     return true;
