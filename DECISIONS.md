@@ -214,3 +214,19 @@ the owner changes them.
 4. **The top block.** On menu pages it shrinks to one line with the name and the money. On the
    four tabs it stays whole. The number that is cut at 320 px is fixed. The text size set on the
    phone no longer changes the layout. The owner sees pictures before this goes in.
+
+## The same list, the owner's rulings of 2026-12-16
+
+The owner saw the page with before and after pictures and answered a second questionnaire.
+
+1. **The top block stays as shown**, both parts: the new layout on the four tabs and the one line on
+   menu pages.
+2. **The phone's text size is held, and a phone set to large text starts at the game's Larger or
+   Largest.** The WebView's text zoom is set to 1 through the official add-on `@capacitor/text-zoom`.
+   If the player never chose a size, the phone's font scale picks one: from 1.1 Larger, from 1.25
+   Largest. A chosen size is never overruled. This cannot be tried without a phone: the first build
+   proves it.
+3. **Three things seen on the way are fixed**, the ones that lose something: an open question stays
+   until it is answered (the menu button and Back), Back on a tab leaves alone what was left open on
+   another tab, and the text size a player chose is kept for the next life. The rest stays on the
+   list in `ROADMAP.md`.

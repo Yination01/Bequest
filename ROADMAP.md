@@ -778,7 +778,7 @@ them on 2026-12-15 (`DECISIONS.md`). This is what each one turned into on the br
 | 1 | A price button gave Bequest Plus away after one confirm. | The three prices are listed, marked as coming soon, and are not controls. "Restore purchases" is gone. The developer switch stays. |
 | 2 | The cloud card took a code and a server that could not work. | The card is a notice and nothing is sent. Backup to a file is as it was. The menu and Settings no longer promise a cloud control. |
 | 3 | "Skip tour" left the tour armed: AGE UP brought it back at step 2 of 6. | Skip ends the tour. Its question covers the page until it is answered. |
-| 4 | The top block took 244 of 568 px on a small phone, 325 with four chips, and 282 and 339 at the largest text size. It stood whole on menu pages too. | A grid: the name on its own line, the chips under it to the right edge. 225 and 249 px there, at every text size of the game. On a menu page it is one line with the name and the money, 67 px. Opening a menu page closes the details sheet. |
+| 4 | The top block took 244 of 568 px on a small phone, 325 with four chips, and 282 and 339 at the largest text size. It stood whole on menu pages too. A phone set to large text made every text larger. | A grid: the name on its own line, the chips under it to the right edge. 225 and 249 px there (252 at the largest text size). The money leaves the job and the place 70 px. On a menu page it is one line with the name and the money, 67 px. Opening a menu page closes the details sheet. The WebView's text zoom is held at 1, and a phone set to large text starts at Larger or Largest (`holdTextZoom`). |
 | 5 | Text of 8 to 10 px (34 kinds under 11 px). | Nothing is set under 11 px, and the six numbers fit the screen. |
 | 6 | Buttons under 44 px. | Every button is at least 44 px high, or its tap area is. |
 | 7 | A menu page had no way back of its own, and its tabs were dimmed. | "Close" on every menu page, the tabs are not dimmed, and Back leaves the page first. |
@@ -790,21 +790,22 @@ them on 2026-12-15 (`DECISIONS.md`). This is what each one turned into on the br
 
 Open after this list:
 
-- **Point 4, the phone's own text size.** An Android WebView enlarges every text by the phone's font
-  scale and leaves the boxes as they are. Holding it needs the native side (`setTextZoom(100)`, for
-  instance the `@capacitor/text-zoom` plugin). Not built: it cannot be tried without a phone, and it
-  takes the phone's setting away from a player who needs large text. The owner decides.
-- A sum of nine digits at 320 px overlaps the job in the top block. `money()` prints every digit.
-- The menu button works while an event question is open, and the question is lost.
+- **Point 4, the phone's own text size, is built and not proven.** `@capacitor/text-zoom` is in
+  `package.json`, `cap sync` registers it, and the page makes the right calls against a stand-in.
+  The compiled app and a real phone have not been tried: there is no Android SDK where this was
+  written. The first build proves or disproves it.
+- With a sum of a million or more on a 320 px phone the job and the sum stand side by side without a
+  gap, as before the list. `money()` prints every digit.
 - With more than three lives a free player sees "Advertisement: A short ad would play here between
   lives", and the death page says "Watch an ad for a Second Chance". Both are simulated.
-- Back on a tab closes a page left open on another tab and draws it under the wrong tab.
 - The difficulty table on New life (`.cmp`) cuts "BRUTAL" under 412 px.
-- The text size chosen in Settings is kept with the life (`S.textSize`). `META.textSize` is written
-  and never read, so a new life starts at Normal again.
 - Two old checks fail by chance in whole runs: 'median lifespan is plausible on Normal (60-90)' and
   'a whole life no longer banks its salary by default' (3 of 300 runs alone, on `main` too).
 - The title says "1 lives".
+
+Fixed after the list, on the owner's word of 2026-12-16 (`DECISIONS.md`): an open question stays
+until it is answered, by the menu button and by Back. Back on a tab leaves alone what was left open
+on another tab. The text size a player chose is kept for the next life.
 
 ## What I would actually do, given a free hand
 
