@@ -375,7 +375,10 @@ button{min-width:44px}
 /* Picture, name block, money. The chips have their own line: they run under
    the money as well and to the right edge, below the menu button. Beside the
    money they took up to four lines. */
-.hero{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:0 12px;align-items:center}
+/* The money is as wide as it needs, up to a limit that leaves the job and the
+   place 70 px: past it the second line wraps ("household" over the sum). A sum
+   wider than the limit still gets its width, and the text beside it shrinks. */
+.hero{display:grid;grid-template-columns:74px minmax(0,1fr) fit-content(calc(100% - 168px));gap:0 12px;align-items:center}
 .avwrap{position:relative;width:74px;height:74px;flex:0 0 74px;grid-row:1/span 4}
 .ring{position:absolute;inset:0;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:4;stroke-linecap:round}

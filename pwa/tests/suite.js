@@ -4798,6 +4798,20 @@ t('the chips of the top block run under the money and to the right edge', () => 
   return back('.chips') && back('.chips') === back('.statrow') ? true : 'the chips do not end where the six numbers end';
 });
 
+t('the money of the top block leaves room for the job and the place', () => {
+  // The column of the money was as wide as its longest line. For a child that
+  // line is "household $317,049": on a 320 px phone the place ran into it.
+  const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8');
+  const cols = ((css.match(/(?:^|\n)\.hero\{[^}]*\}/) || [''])[0].match(/grid-template-columns:([^;}]+)/) || [])[1] || '';
+  // the text may shrink (a sum must never be pushed under the menu button), and the money gets a limit
+  const money = (cols.match(/^74px minmax\(0,1fr\) (.+)$/) || [])[1];
+  if (!money) return 'the top row is no longer picture, text that can shrink, money: ' + cols;
+  const cap = money.match(/^fit-content\(calc\(100% - (\d+)px\)\)$/);
+  if (!cap) return 'the column of the money has no limit, so a long second line takes the row: ' + money;
+  const left = +cap[1] - 74 - 12 - 12;            // the row less the picture and the two gaps
+  return left >= 60 && left <= 90 ? true : 'the limit leaves ' + left + ' px for the job and the place';
+});
+
 t('on a menu page the top block is one line, the name and the money', () => {
   // On a menu page the block took a quarter of the screen, on a small phone
   // with large text half of it, and said nothing the page needed (owner's
