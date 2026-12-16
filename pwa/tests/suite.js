@@ -4707,6 +4707,32 @@ t('Back on a menu page leaves the page, not something hidden under it', () => wi
   if (G.S.person !== who) return 'Back closed the person that was open under the menu page';
   return true;
 }));
+t('Back on a tab leaves alone what was left open on another tab', () => withApp(appEl => {
+  // With a person open on People and the player on Life, Back closed the person
+  // out of sight and drew the People page under the Life tab. The same went
+  // for a section of Activities and a page of Money.
+  fresh(); G.S.age = 30;
+  const who = G.S.npcs[0].id;
+  const left = [
+    ['ppl', () => G.openPerson(who), () => G.S.person, 'the person open on People'],
+    ['act', () => G.openSection('Self'), () => G.S.section, 'the section open on Activities'],
+    ['money', () => G.openMoney('bank'), () => G.S.msection, 'the page open on Money'],
+    ['money', () => { G.openMoney('mkt_vehicle'); G.marketRefresh(true); const l = (G.S.market.vehicle || [])[0]; if (l) G.openListing(l.id); },
+      () => G.S.listing, 'the listing open on Money']
+  ];
+  for (const [tab, open, isOpen, what] of left) {
+    G.setTab(tab); open();
+    if (!isOpen()) return 'could not open ' + what + ', so this proves nothing';
+    for (const other of ['life', 'act', 'ppl', 'money'].filter(x => x !== tab)) {
+      G.setTab(other); G.gameBack();
+      if (!isOpen()) return 'Back on "' + other + '" closed ' + what;
+    }
+    G.setTab(tab); G.gameBack();
+    if (isOpen()) return 'Back on its own tab no longer closes ' + what;
+    if (appEl.dataset.tab !== tab) return 'Back on "' + tab + '" left the tab instead of closing ' + what;
+  }
+  return true;
+}));
 t('the tabs are not dimmed on a menu page, where they still work', () => {
   const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8');
   const dim = (css.match(/[^{}]+\{[^{}]*\}/g) || []).filter(r => {
@@ -5275,8 +5301,9 @@ t('banking moves any amount, with All and Half', () => {
   return true;
 });
 
-t('back unwinds a marketplace listing one level at a time', () => {
+t('back unwinds a marketplace listing one level at a time', () => withApp(() => {
   fresh(); atAge(30);
+  G.setTab('money');                 // Back unwinds the tab the player is on
   G.openMoney('mkt_vehicle'); G.marketRefresh(true);
   const l = (G.S.market.vehicle || [])[0];
   if (!l) return 'no listing to open';
@@ -5287,7 +5314,7 @@ t('back unwinds a marketplace listing one level at a time', () => {
   G.gameBack();
   if (G.S.msection) return 'back did not leave the market for Money';
   return true;
-});
+}));
 
 t('the outcome sheet queues behind the event, it does not jump the queue', () => {
   const src = require('fs').readFileSync(require('path').join(DIR, 'game.js'), 'utf8');

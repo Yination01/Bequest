@@ -5058,12 +5058,14 @@ function gameBack(){
   /* A menu page lies over whatever its tab left open, so it goes first. */
   const t=app().dataset.tab||'life';
   if(t==='more'){ closeMenuPage(); return true; }
-  if(S&&S.person){ closePerson(); return true; }
-  if(S&&S.section){ closeSection(); return true; }
+  /* Each tab unwinds what is open on it, and only that: a person left open on
+     People was closed from Life, out of sight, and drawn under the Life tab. */
+  if(t==='ppl'&&S&&S.person){ closePerson(); return true; }
+  if(t==='act'&&S&&S.section){ closeSection(); return true; }
   /* Money unwinds one level at a time: a listing, then its market, then the
      Money hub. It used to skip straight from a listing to out of Money. */
-  if(S&&S.listing){ closeListing(); return true; }
-  if(S&&S.msection){ closeMoney(); return true; }
+  if(t==='money'&&S&&S.listing){ closeListing(); return true; }
+  if(t==='money'&&S&&S.msection){ closeMoney(); return true; }
   if(t!=='life'){ setTab('life'); return true; }
   promptExitGame();
   return true;
