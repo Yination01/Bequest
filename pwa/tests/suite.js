@@ -4576,6 +4576,18 @@ t('sound volume scales logarithmically and has preview chime', () => {
 /* ================= 4r. THE DECEMBER 2026 LIST ================= */
 section('4r. The December 2026 list');
 
+t('title counts one life in the singular and other counts in the plural', () => {
+  const oldLives = G.META.lives, real = global.document.getElementById, title = stub();
+  global.document.getElementById = id => id === 'screen-title' ? title : stub();
+  try {
+    for (const [n, word] of [[0, 'lives'], [1, 'life'], [2, 'lives']]) {
+      G.META.lives = n; G.renderTitle();
+      if (!new RegExp('\\b' + n + '\\s+' + word + '\\b', 'i').test(title.innerHTML)) return 'wrong life count for ' + n;
+    }
+    return true;
+  } finally { G.META.lives = oldLives; global.document.getElementById = real; }
+});
+
 t('the Saves page offers no cloud control while cloud sync is not built', () => {
   // There is no server (ROADMAP 19). The card took a code and a server and
   // offered Upload and Download, none of which could work. It stays as a

@@ -12874,7 +12874,7 @@ function renderTitle(){
         <button class="btn primary" onclick="showCreate()">New life</button>
       </div>
     `}
-    <div class="meta">${META.lives} lives · ${META.lp} Legacy Points<br>
+    <div class="meta">${META.lives} ${META.lives===1?'life':'lives'} · ${META.lp} Legacy Points<br>
       ${Object.keys(META.ach).length}/${ACHIEVEMENTS.length} achievements · ${Object.keys(META.done).length}/${CHALLENGES.length} challenges</div>
     <div class="note">Early version${Object.keys(META.eggs||{}).length?` \u00b7 ${Object.keys(META.eggs).length}/${EGGS.length} found`:''}</div></div>`;
 }
