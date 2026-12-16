@@ -50,7 +50,7 @@ module.exports={
     UNI_TIERS,RECORD_BARS,PERSONALITIES,creditBand,perfBand,gradeBand,recordBlocks,
     newGame,ageUp,ACTS,doAct,npcAct,reqOk,evWeight,CRASH_KEY,crashSink,crashOptIn,setCrashOptIn,crashContext,crashLog,crashClear,recordCrash,softFail,crashReportText,crashSummary,crashScreen,installCrashHandlers,noteAct,notePopup,moneyBand,healthSystem,healthMigrate,condCost,waitYears,treatJoin,treatPrivate,seeSpecialist,doRehab,applyTreatment,tickHealth,healthCard,ASSETS,ASSET,investBirth,investMigrate,holdingsValue,holdingOf,tickInvest,investBuy,investSell,investPick,spread,moneyInvest,tok,findNPC,makeCast,withCast,nameList,COUNSEL,COUNSEL_BY,courtMigrate,counselCost,openCase,evidenceWord,courtPlead,courtCounsel,courtResolve,courtAppeal,courtFinish,courtSheet,renderPopup,SUBJECTS,SUBJECT,SCHOOL_START,OPTIONS_AGE,SCHOOL_END,DEGREE_BAR,schoolBirth,schoolMigrate,subjectsActive,subjectsTaken,subjectGrade,bestSubjects,tickSubjects,gpaFrom,optionPool,chooseOptions,degreeOpen,degreesOpenTo,degreeBlockedBy,schoolLeavingSkills,studySubject,studyPick,subjectsCard,partner,anyOf,ledger,ledgerTotal,pickFrom,chooseFrom,toggleStats,tickHabits,TRACKS,TRACK,TRACK_RANK,tickTrack,orient,canRomance,partnerGender,addPet,petsAlive,tickPets,diminish,actionsPerYear,randomAct,randomCrime,crimeConfirm,gotoGroup,setTab,setMore,toggleMenu,closeMenu,openMenuPage,gameBack,bindNativeBack,applyJobId,quitHabit,startHabit,lowerDiff,exportSave,importSave,cloudPush,cloudPull,setCloud,validSlot,cloudMergeMeta,saveToSlot,loadSlot,deleteSlot,pickChoice,fateChoice,closePopup,cdo,continueAs,toTitle,showCreate,startLife,rnd,setDiff,setKnob,resetKnobs,countryChanged,applyJob,jobEligible,jobLocked,tryPromote,doCrime,netWorth,buy,fin,
     afford,charge,payFor,potList,potTotal,potOf,potName,bank,bankHistory,noteBank,visitEveryone,viewCareer,    checkAch,die,finalChallenges,drain,resolveChoice,confirmDo,popupOK,doAct,buy,save,load,slotInfo,saveToSlot,loadSlot,
-    viewLife,viewActs,viewPeople,viewMoney,viewMore,viewStats,renderHeader,toggleStats,renderTitle,renderCreate,
+    viewLife,viewActs,viewPeople,viewMoney,viewMore,viewStats,renderHeader,toggleStats,renderTitle,renderCreate,holdTextZoom,
     rnd,countryChanged,startLife,workPenalty,migrate,isPlus,HOUSING,HOME,FOOD,FOODTIER,livingEffect,PROPERTY_TYPES,PROP,VEHICLES,VEH,BUSINESSES,BIZ,BIZ_UPGRADES,condWord,propPrice,vehPrice,buyProperty,sellProperty,toggleLet,makeHome,repairProperty,buyVehicle,sellVehicle,serviceVehicle,startBusiness,hireStaff,upgradeBusiness,sellBusiness,moneyPropertyMarket,moneyVehicles,moneyBusinesses,propertyEquity,vehicleValue,businessValue,SUBS,SUB,CARDS,CARD,householdSize,billsFor,livingFloor,livingRatio,livingTarget,tickLiving,payBills,setHome,setFood,toggleSub,toggleAutopay,applyCard,payCard,autopayOn,autopayAllowed,autopayFree,autopayBounces,payBillsNow,payOverdueNow,payArrears,arrPlanAmount,startArrPlan,cancelArrPlan,tickArrears,tickBills,moneyLiving,moneyCards,openSection,closeSection,openMoney,closeMoney,openPerson,closePerson,setTextSize,applyTextSize,setJobFilter,doAgeUp,PERKS,PERK,GOAL_POOL,marketRefresh,marketView,findListing,makeOffer,buyListing,listingName,listingDetail,haggleOutcome,SELLERS,SELLER,MOTIVES,financeTotal,financeTick,openListing,closeListing,buyPerk,checkGoals,viewShop,viewGoals,doPersonAction,personActions,personPage,PERSON_ACTIONS,LEISURE,DEGREES,DEGREE,moneyShop,moneyOverview,moneyBanking,moneyCareers,actionsPerYear,moneyProperty,SHOP_MIN_AGE,reachAllowance,hasItem,hasSub,nextMilestone,groupMeta,buyV8,findEgg,hasEgg,eggTick,tapLogo,setCapsule,EGGS,EGG,EGG_TIERS,EGG_UNLOCKS,sonderLife,requirePlus,togglePlus,devUnlocked,i18nKey,T,setLocale,currentLocale,trackMissing,missingStrings,localiseData,pseudoLocale,variant,avatarSVG,avatarMini,avatarWorth,avatarWealthTier,avatarAiling,a11ySyncTabs,a11ySwitches,a11yAgeHint,say,a11yDialogOpen,a11yDialogClose,a11yInit,CODE_GRANTS,codeHash,makeCode,readCode,redeemCode,broadcast,setBroadcast,dismissBroadcast,broadcastCard,forceEvent,clearForced,takeForced,flagSave,saveFlag,rewindYear,secondChance,viewPlus,viewSaves,MENU_PAGES,closeMenuPage,SFX,NOTE,HAPTIC,sfx,cue,haptic,eulogy,eulogyOpening,eulogyWork,eulogyPeople,eulogyEstate,eulogyClose,eName,eKin,eNum,eList,ePron,eulogyEstateFrom,eOrd,showDeath,renderDeath,toggleDeathStats,HEIRLOOMS,HEIRLOOM,heirloomValue,heirloomAge,heirloomLine,willBirth,willMigrate,willAssets,willHeirs,willHeir,willFee,willShareTotal,willCanWrite,willSetShare,willEven,willSetGift,willCut,willSetMain,willMainGuess,willWrite,willTell,willLeak,heirloomOffer,commissionHeirloom,settleEstate,settlementFor,willView,willDeathBlock,wHash,wHashId,continueAs,soundCfg,soundOn,hapticsOn,setSound,setHaptics,setVolume,popupCue,bindTapSounds,audioCtx,COACH_TIPS,COACH_OPENING,coachTip,coachCard,coachSeen,coachMark,coachDismiss,coachReplay,coachOpeningDue,openingShow,openingSkipPrompt,openingDone,coachSetTips,offerDirectDebit,viewStats,viewSettings,viewHelp,viewMenu,confirmBuyListing,confirmStartBusiness,promptExitGame,dismissExitPrompt,confirmExitGame,currentSaveInfo,saveGameLocally,deleteLocalSave,clearAllTestData,refreshCurrentPage,reloadApp,
     get CREATE(){return CREATE}, set CREATE(v){CREATE=v},
     get LASTPOP(){return LASTPOP}, set LASTPOP(v){LASTPOP=v},
@@ -4956,6 +4956,40 @@ t('the text size a player chose is kept for the next life', () => withApp(appEl 
     // a life that carries a size of its own keeps it
     G.S.textSize = 's'; G.applyTextSize();
     return appEl.dataset.text === 's' ? true : 'a life with its own size is drawn at "' + appEl.dataset.text + '"';
+  } finally { if (was) G.META.textSize = was; else delete G.META.textSize; fresh(); }
+}));
+
+t('on a phone set to large text the game keeps its own text size', () => withApp(appEl => {
+  // An Android WebView enlarges every text by the phone's font scale and leaves
+  // the boxes as they are. Nothing held it. The game has sizes of its own.
+  const was = G.META.textSize, held = [];
+  const zoom = scale => ({ set: o => held.push(o && o.value),
+    getPreferred: () => ({ then(f){ f({ value: scale }); return { catch(){} }; } }) });
+  const boot = (plugins, chosen) => {
+    held.length = 0; delete appEl.dataset.text;
+    if (chosen) G.META.textSize = chosen; else delete G.META.textSize;
+    global.window = { Capacitor: { Plugins: plugins } };
+    try { G.holdTextZoom(); } finally { global.window = undefined; }
+    return appEl.dataset.text;
+  };
+  try {
+    G.S = null;                                   // the app starts on the title, without a life
+    let size = boot({ TextZoom: zoom(1.3) });
+    if (held.length !== 1 || held[0] !== 1) return 'the text of the WebView is not held at 1: ' + JSON.stringify(held);
+    if (size !== 'xl' || G.META.textSize !== 'xl') return 'a phone at 1.3 starts at "' + size + '", not at the largest size';
+    if (boot({ TextZoom: zoom(1.15) }) !== 'l') return 'a phone at 1.15 does not start at the larger size';
+    size = boot({ TextZoom: zoom(1) });
+    if (G.META.textSize || (size && size !== 'm')) return 'a phone at its normal size starts at "' + (G.META.textSize || size) + '"';
+    size = boot({ TextZoom: zoom(1.3) }, 's');
+    if (G.META.textSize !== 's' || size === 'xl') return 'the size a player chose was overruled by the phone';
+    if (held[0] !== 1) return 'with a chosen size the text of the WebView is no longer held';
+    boot({});                                     // a browser, or an older build without the add-on
+    if (G.META.textSize) return 'a size was set without the add-on';
+    // the suite has no window, so the start of the app is read: it must make the call, and ship the add-on
+    const start = (fs.readFileSync(path.join(DIR, 'game.js'), 'utf8').split('/* ---------------- boot ---------------- */')[1] || '');
+    if (!/holdTextZoom\(\)/.test(start)) return 'the app does not hold the text size when it starts';
+    const deps = JSON.parse(fs.readFileSync(path.join(DIR, '..', 'package.json'), 'utf8')).dependencies || {};
+    return deps['@capacitor/text-zoom'] ? true : 'the add-on that holds the text size is not in package.json';
   } finally { if (was) G.META.textSize = was; else delete G.META.textSize; fresh(); }
 }));
 

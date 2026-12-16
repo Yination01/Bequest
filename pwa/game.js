@@ -5090,6 +5090,21 @@ function confirmExitGame(){
     else if(nativeApp.minimizeApp) nativeApp.minimizeApp();
   }
 }
+/* An Android WebView enlarges every text by the phone's font scale and leaves
+   the boxes as they are. The game has text sizes of its own, so the WebView is
+   held at 1. A phone that asks for large text starts at the game's Larger or
+   Largest instead, until the player chooses a size. Outside the app (a browser)
+   there is no TextZoom and nothing happens. */
+function holdTextZoom(){
+  const cap=typeof window!=='undefined'&&window.Capacitor&&window.Capacitor.Plugins, tz=cap&&cap.TextZoom;
+  if(!tz||!tz.set)return;
+  tz.set({value:1});
+  if(META.textSize||!tz.getPreferred)return;
+  tz.getPreferred().then(r=>{
+    if(META.textSize||!r||!(r.value>=1.1))return;
+    META.textSize=r.value>=1.25?'xl':'l'; saveMeta(); applyTextSize();
+  }).catch(()=>{});
+}
 function bindNativeBack(){
   const cap=typeof window!=='undefined'&&window.Capacitor&&window.Capacitor.Plugins;
   const nativeApp=cap&&cap.App;
@@ -5118,6 +5133,7 @@ if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener(
   renderTitle();
   bindTapSounds();
   bindNativeBack();
+  applyTextSize(); holdTextZoom();
   document.getElementById('ageBtn').addEventListener('click',()=>{
     const modal=document.getElementById('modal');
     if(modal && modal.classList.contains('show')){
