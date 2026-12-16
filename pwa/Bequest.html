@@ -11169,9 +11169,11 @@ function setTextSize(k){
     });
   }
 }
+/* The size in use: the one this life carries, else the last one chosen. */
+function textSize(){ return (S&&S.textSize)||META.textSize||'m'; }
 function applyTextSize(){
   const el=document.getElementById('app');
-  if(el&&S)el.dataset.text=S.textSize||'m';
+  if(el)el.dataset.text=textSize();
 }
 function toggleStats(){ S.statsOpen=!S.statsOpen; renderHeader(); }
 function bar(n,v,ic){ v=Math.round(v);
@@ -12728,7 +12730,7 @@ function viewSettings(){
   return `<div class="card"><div class="ct">Preferences</div>
     <div class="hsub dim mb">Reading, sound and vibration apply across every life.</div>
     <div class="hsub dim" style="margin:10px 0 6px">Text size</div><div class="grid3">
-      ${[['s','Smaller'],['m','Normal'],['l','Larger'],['xl','Largest']].map(([k,n])=>`<button class="mini text-size-btn ${(S.textSize||'m')===k?'on':''}" data-size="${k}" onclick="setTextSize('${k}')">${n}</button>`).join('')}</div>
+      ${[['s','Smaller'],['m','Normal'],['l','Larger'],['xl','Largest']].map(([k,n])=>`<button class="mini text-size-btn ${textSize()===k?'on':''}" data-size="${k}" onclick="setTextSize('${k}')">${n}</button>`).join('')}</div>
     <button class="row" data-switch-id="sound" role="switch" aria-checked="${sOn?'true':'false'}" onclick="setSound(${sOn?'false':'true'})" data-switch="${sOn?'on':'off'}">
       <div><div class="rn">Sound</div><div class="hsub dim">${sOn?'On · years, events and outcomes':'Off · silent'}</div></div>
       <div class="switch-pill"><div class="switch-knob"></div></div>

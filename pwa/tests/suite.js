@@ -4943,6 +4943,22 @@ t('Settings and the title speak to a player, not to a tester', () => {
   } finally { global.document.getElementById = real; G.AUTOCONFIRM = auto; G.newGame({}); G.save(); }
 });
 
+t('the text size a player chose is kept for the next life', () => withApp(appEl => {
+  // The choice was kept with the life only, so a new life started at Normal again.
+  const was = G.META.textSize;
+  try {
+    fresh(); G.setTextSize('xl');
+    fresh(); delete appEl.dataset.text; G.applyTextSize();
+    if (appEl.dataset.text !== 'xl') return 'a new life is drawn at "' + appEl.dataset.text + '" after the largest size was chosen';
+    G.S.moreView = 'settings';
+    const lit = (G.viewMore().match(/text-size-btn on" data-size="(\w+)"/) || [])[1];
+    if (lit !== 'xl') return 'Settings marks "' + lit + '" as the size in use';
+    // a life that carries a size of its own keeps it
+    G.S.textSize = 's'; G.applyTextSize();
+    return appEl.dataset.text === 's' ? true : 'a life with its own size is drawn at "' + appEl.dataset.text + '"';
+  } finally { if (was) G.META.textSize = was; else delete G.META.textSize; fresh(); }
+}));
+
 /* ================= 6. SAVES ================= */
 section('6. Saves');
 t('save and reload preserves the character', () => {
