@@ -23,6 +23,7 @@ const SRC = FILES.map(f => fs.readFileSync(path.join(DIR,f),'utf8')).join('\n');
 
 const HARNESS = `
 let LASTPOP=null, FIRED=[], AUTOCHOICE=null, AUTOCONFIRM=null, AUTOPLEA=null, AUTOCOUNSEL=null;
+const realShowPopup = showPopup;
 showPopup=function(p){
   LASTPOP=p;
   if(p.type==='A'){ FIRED.push(p.ev.id);
@@ -55,7 +56,7 @@ module.exports={
     get CREATE(){return CREATE}, set CREATE(v){CREATE=v},
     get LASTPOP(){return LASTPOP}, set LASTPOP(v){LASTPOP=v},
     get FIRED(){return FIRED}, set FIRED(v){FIRED=v},
-    get showPopup(){return showPopup}, set showPopup(v){showPopup=v},
+    realShowPopup, get showPopup(){return showPopup}, set showPopup(v){showPopup=v},
     set AUTOCHOICE(v){AUTOCHOICE=v}, set AUTOCONFIRM(v){AUTOCONFIRM=v},
     set AUTOPLEA(v){AUTOPLEA=v}, set AUTOCOUNSEL(v){AUTOCOUNSEL=v} }
 };`;
@@ -4575,6 +4576,20 @@ t('sound volume scales logarithmically and has preview chime', () => {
 
 /* ================= 4r. THE DECEMBER 2026 LIST ================= */
 section('4r. The December 2026 list');
+
+t('a confirmation answer stays visible until dismissed', () => {
+  const realGet = global.document.getElementById, oldShow = G.showPopup, els = {};
+  global.document.getElementById = id => els[id] || (els[id] = stub());
+  try {
+    G.QUEUE.length = 0;
+    G.showPopup = G.realShowPopup;
+    G.confirmDo('Question', 'Choose', () => G.popupOK('Completed', 'The action finished.'));
+    G.cdo(1);
+    if (!/show/.test(els.modal.className) || !/Completed/.test(els.modal.innerHTML)) return 'the answer was closed immediately';
+    G.closePopup();
+    return /show/.test(els.modal.className) ? 'the answer cannot be dismissed' : true;
+  } finally { G.QUEUE.length = 0; G.showPopup = oldShow; global.document.getElementById = realGet; }
+});
 
 t('title counts one life in the singular and other counts in the plural', () => {
   const oldLives = G.META.lives, real = global.document.getElementById, title = stub();

@@ -2520,7 +2520,7 @@ function pickFrom(i){
   if(c&&c.options[i]){ const o=c.options[i]; c.cb(o[0],o[2]); }
   CHOOSER=null; save(); renderAll();
 }
-function cdo(y){ const p=CONFIRM; document.getElementById('modal').className='modal'; if(y&&p.yes)p.yes(); if(!y&&p.no)p.no(); drain(); }
+function cdo(y){ const p=CONFIRM, modal=document.getElementById('modal'); modal.className='modal'; if(y&&p.yes)p.yes(); if(!y&&p.no)p.no(); if(!/\bshow\b/.test(modal.className))drain(); }
 function pickChoice(id,i){
   /* deliberately NOT hiding the modal first: the outcome swaps into the
      same open sheet, so choosing and reading what it did is one moment
