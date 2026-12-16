@@ -769,8 +769,9 @@ because English is short. The game has been run in it.
 ## The December 2026 list
 
 A first look at v1.0.66 on phone sizes (320 to 430 px wide) gave twelve points. The owner ruled on
-them on 2026-12-15 (`DECISIONS.md`). This is what each one turned into on the branch
-`arena/fixes-bequest`. The commit messages hold the detail. Every point has a check in section 4r of
+them on 2026-12-15 (`DECISIONS.md`). This is what each one turned into. It went to `main` on
+2026-12-16 on the owner's word, and that push starts an app build, as every push to `main` does.
+The commit messages hold the detail. Every point has a check in section 4r of
 `pwa/tests/suite.js` that failed first, and mutants that it catches.
 
 | # | Found | Now |

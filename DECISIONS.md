@@ -230,3 +230,6 @@ The owner saw the page with before and after pictures and answered a second ques
    until it is answered (the menu button and Back), Back on a tab leaves alone what was left open on
    another tab, and the text size a player chose is kept for the next life. The rest stays on the
    list in `ROADMAP.md`.
+4. **Published.** Later that day the owner sent a key and wrote to push Bequest and to start its
+   app build. The work went to `main` on 2026-12-16. The push is the build: `android.yml` runs on
+   every push to `main`, so nothing else was pushed after it.
