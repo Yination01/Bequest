@@ -4577,6 +4577,17 @@ t('sound volume scales logarithmically and has preview chime', () => {
 /* ================= 4r. THE DECEMBER 2026 LIST ================= */
 section('4r. The December 2026 list');
 
+t('the comparison table fits small phones without shrinking text', () => {
+  const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const narrow = (css.match(/@media\s*\(max-width:\s*420px\)\s*\{([\s\S]*?)\n\}/) || [])[1] || '';
+  const table = (narrow.match(/\.cmp\s*\{([^}]*)\}/) || [])[1] || '';
+  const cells = (narrow.match(/\.cmp th,\s*\.cmp td\s*\{([^}]*)\}/) || [])[1] || '';
+  if (!/min-width:\s*0/.test(table) || !/table-layout:\s*fixed/.test(table)) return 'the table cannot fit a narrow screen';
+  if (!/white-space:\s*normal/.test(cells) || !/overflow-wrap:\s*anywhere/.test(cells)) return 'long cells cannot wrap';
+  if (/font-size:\s*(?:[0-9](?:\.|px)|10px)/.test(narrow)) return 'small-phone text is under 11px';
+  return true;
+});
+
 t('death offers a free second chance without pretending to show ads', () => {
   const get = global.document.getElementById, oldShow = G.showPopup, els = {};
   const oldMeta = JSON.stringify(G.META), store = Object.assign({}, localStorage._d);

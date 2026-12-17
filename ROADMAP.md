@@ -799,10 +799,12 @@ Open after this list:
   gap, as before the list. `money()` prints every digit.
 - The pretend advertisement between lives was removed. Second Chance is free, with no ad, on the
   owner's word. This is on the outstanding issues branch and has not been published.
-- The difficulty table on New life (`.cmp`) cuts "BRUTAL" under 412 px.
+- On the outstanding issues branch the difficulty table fits at 320 px and above, without reducing
+  the 11 px text. Checked in a browser, not on a phone.
 - Two old checks fail by chance in whole runs: 'median lifespan is plausible on Normal (60-90)' and
   'a whole life no longer banks its salary by default' (3 of 300 runs alone, on `main` too).
-- The title says "1 lives".
+- On that branch the title counts one life in the singular, and the answer after erasing stays
+  visible until dismissed. Neither change is published.
 
 Fixed after the list, on the owner's word of 2026-12-16 (`DECISIONS.md`): an open question stays
 until it is answered, by the menu button and by Back. Back on a tab leaves alone what was left open

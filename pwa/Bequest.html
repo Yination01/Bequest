@@ -339,6 +339,12 @@ button{min-width:44px}
 .cmp td.tough{color:var(--r)}
 .cmp td.kind{color:var(--g)}
 .cmpfoot td{font-weight:700;color:var(--tx)}
+@media(max-width:420px){
+  .cmp{min-width:0;table-layout:fixed}
+  .cmp th,.cmp td{padding:6px 2px;white-space:normal;overflow-wrap:anywhere}
+  .cmp th{letter-spacing:0}
+  .cmp th:first-child,.cmp td:first-child{width:30%}
+}
 
 /* custom sliders */
 .sliders{margin-top:11px;border-top:1px solid var(--line);padding-top:11px}
