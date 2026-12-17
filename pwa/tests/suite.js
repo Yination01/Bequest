@@ -903,11 +903,11 @@ t('the store lists its prices and offers nothing to press', () => {
   if (!/class="[^"]*\bsoon\b/.test(html)) return 'nothing marks the prices as not yet on sale';
   return true;
 });
-t('a free player still gets one Second Chance per life', () => {
+t('a player who can pay gets one Second Chance per life', () => {
   G.META.premium.plus = false;
   fresh(); ageTo(40);
   if (!G.S.alive) return true;
-  G.S.alive = false; G.S.usedSecondChance = false;
+  G.S.alive = false; G.S.usedSecondChance = false; G.META.lp = 100;
   G.secondChance();
   const revived = G.S.alive === true;
   G.S.alive = false;
@@ -4603,7 +4603,51 @@ t('the comparison table fits small phones without shrinking text', () => {
   return true;
 });
 
-t('death offers a free second chance without pretending to show ads', () => {
+t('Second Chance requires 100 points or Plus and saves the payment once', () => {
+  const oldMeta = JSON.stringify(G.META), store = Object.assign({}, localStorage._d);
+  try {
+    G.newGame({}); G.META.premium.plus=false; G.META.premium.lifetime=false;
+    G.S.usedSecondChance=false; G.META.lp=100; G.secondChance();
+    if (!G.S.alive || G.S.usedSecondChance || G.META.lp!==100) return 'a living character was charged';
+    G.S.alive=false; G.S.usedSecondChance=false; G.META.lp=99;
+    G.secondChance();
+    if (G.S.alive || G.S.usedSecondChance || G.META.lp!==99) return 'a player without enough points revived or paid';
+    G.META.lp=100; G.secondChance();
+    if (!G.S.alive || !G.S.usedSecondChance || G.META.lp!==0) return 'the paid revival did not deduct exactly 100';
+    const saved = Object.values(localStorage._d).find(v => { try { const x=JSON.parse(v); return x && x.lp===0 && x.premium; } catch(e) { return false; } });
+    if (!saved) return 'the new point balance was not saved';
+    G.S.alive=false; G.META.lp=100; G.secondChance();
+    if (G.S.alive || G.META.lp!==100) return 'a second use revived or charged again';
+    G.S.usedSecondChance=false; G.META.lp=150; G.secondChance();
+    if (!G.S.alive || G.META.lp!==50) return 'the cost was not exactly 100 for a larger balance';
+    G.S.alive=false; G.S.usedSecondChance=false; G.META.lp=0; G.META.premium.plus=true; G.secondChance();
+    if (!G.S.alive || !G.S.usedSecondChance || G.META.lp!==0) return 'Plus did not revive without spending points';
+    G.S.alive=false; G.S.usedSecondChance=false; G.META.premium.plus=false; G.META.premium.lifetime=true; G.secondChance();
+    if (!G.S.alive || G.META.lp!==0) return 'lifetime Plus did not work';
+    return true;
+  } finally { Object.assign(G.META,JSON.parse(oldMeta)); localStorage._d=store; G.QUEUE.length=0; }
+});
+
+t('Second Chance shows its price and insufficient balance without ads', () => {
+  const get=global.document.getElementById, els={}, oldMeta=JSON.stringify(G.META);
+  global.document.getElementById=id=>els[id]||(els[id]=stub());
+  try {
+    G.newGame({}); G.S.alive=false; G.S.usedSecondChance=false; G.META.premium.plus=false; G.META.premium.lifetime=false; G.META.lp=99;
+    G.renderDeath();
+    const low=els.modal.innerHTML, button=(low.match(/<button[^>]*onclick="secondChance\(\)"[^>]*>[\s\S]*?<\/button>/)||[])[0]||'';
+    if (!/100/.test(low) || !/99/.test(low) || !/disabled/.test(button)) return 'the price or unavailable balance is not clear';
+    if (/advert|\bad\b/i.test(button)) return 'the button mentions an ad';
+    G.META.lp=100; G.renderDeath();
+    const enough=(els.modal.innerHTML.match(/<button[^>]*onclick="secondChance\(\)"[^>]*>[\s\S]*?<\/button>/)||[])[0]||'';
+    if (!enough || /disabled/.test(enough) || !/100/.test(enough)) return 'the paid button is unavailable or does not show its price';
+    G.META.premium.plus=true; G.META.lp=0; G.renderDeath();
+    const plus=(els.modal.innerHTML.match(/<button[^>]*onclick="secondChance\(\)"[^>]*>[\s\S]*?<\/button>/)||[])[0]||'';
+    if (!plus || /disabled/.test(plus) || !/plus/i.test(plus)) return 'the Plus option is not available or labelled';
+    return true;
+  } finally { Object.assign(G.META,JSON.parse(oldMeta)); global.document.getElementById=get; G.QUEUE.length=0; }
+});
+
+t('death offers a second chance without pretending to show ads', () => {
   const get = global.document.getElementById, oldShow = G.showPopup, els = {};
   const oldMeta = JSON.stringify(G.META), store = Object.assign({}, localStorage._d);
   global.document.getElementById = id => els[id] || (els[id] = stub());
@@ -4611,14 +4655,14 @@ t('death offers a free second chance without pretending to show ads', () => {
   G.showPopup = p => { if (p.type === 'AD') fakeAds++; };
   try {
     G.newGame({}); G.S.alive = false; G.S.usedSecondChance = false;
-    G.META.lives = 4; G.META.premium.plus = false; const before = G.META.adsSeen;
+    G.META.lives = 4; G.META.premium.plus = false; G.META.lp = 100; const before = G.META.adsSeen;
     G.realShowDeath();
     if (fakeAds || G.META.adsSeen !== before) return 'a pretend ad was shown or counted';
     const html = els.modal.innerHTML;
     const button = (html.match(/<button[^>]*onclick="secondChance\(\)"[^>]*>([\s\S]*?)<\/button>/) || [])[1] || '';
     if (!button || /\bad\b|advert/i.test(button)) return 'the second chance is missing or falsely asks for an ad';
     G.secondChance();
-    if (!G.S.alive || !G.S.usedSecondChance) return 'the free second chance did not restore the life';
+    if (!G.S.alive || !G.S.usedSecondChance) return 'the second chance did not restore the life';
     return true;
   } finally {
     Object.assign(G.META, JSON.parse(oldMeta)); localStorage._d = store;

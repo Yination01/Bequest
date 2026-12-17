@@ -233,3 +233,9 @@ The owner saw the page with before and after pictures and answered a second ques
 4. **Published.** Later that day the owner sent a key and wrote to push Bequest and to start its
    app build. The work went to `main` on 2026-12-16. The push is the build: `android.yml` runs on
    every push to `main`, so nothing else was pushed after it.
+
+## Second Chance, later owner decision
+
+The owner replaced the free Second Chance decision: one use per life costs 100 Legacy Points,
+or no points with Plus. There is no ad. Plus purchases remain unavailable until billing is built.
+The change is local and has not been published.

@@ -2279,14 +2279,15 @@ function renderDeath(){
           </button>`;}).join('')}</div>`;
     })()}
     <div class="row">
-      ${(!S.usedSecondChance)?`<button class="btn" onclick="secondChance()">
-        Second Chance</button>`:''}
+      ${(!S.usedSecondChance)?`<button class="btn" onclick="secondChance()"${!isPlus()&&META.lp<100?' disabled':''}>
+        Second Chance ${isPlus()?'(Plus)':'(100 LP)'}</button>`:''}
       <button class="btn" onclick="toTitle()">New life</button>
     </div></div>`;
 }
 
 function secondChance(){
-  if(S.usedSecondChance)return;
+  if(!S||S.alive||S.usedSecondChance||(!isPlus()&&META.lp<100))return;
+  if(!isPlus()){ META.lp-=100; saveMeta(); }
   S.usedSecondChance=true; S.alive=true; S.cause=null;
   S.stats.health=Math.max(35,S.stats.health);
   S.conditions.forEach(k=>{ k.treated=true; });
@@ -4633,8 +4634,8 @@ function viewPlus(){
   const on=isPlus();
   const FREE=['Every event, country, career, skill and challenge','Full generational play and heirs',
     'All four difficulties','Achievements, Legacy Points and records','Autosave and one save slot',
-    'Local backup to a file','Completely offline','One Second Chance per life'];
-  const PLUS=['No advertisements, ever','Fate Control \u2014 adjust your own stats',
+    'Local backup to a file','Completely offline','One Second Chance per life for 100 Legacy Points'];
+  const PLUS=['No advertisements, ever','Second Chance without spending Legacy Points','Fate Control \u2014 adjust your own stats',
     'Rewind \u2014 undo the year you just lived','Custom difficulty with all twelve sliders',
     'Three save slots','A 10% Legacy Point bonus','Early access to new event packs'];
   return `<div class="card plushero ${on?'on':''}">

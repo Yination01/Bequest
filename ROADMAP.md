@@ -797,8 +797,8 @@ Open after this list:
   written. The first build proves or disproves it.
 - With a sum of a million or more on a 320 px phone the job and the sum stand side by side without a
   gap, as before the list. `money()` prints every digit.
-- The pretend advertisement between lives was removed. Second Chance is free, with no ad, on the
-  owner's word. This is on the outstanding issues branch and has not been published.
+- The pretend advertisement between lives was removed. On the owner's later decision Second Chance
+  costs 100 Legacy Points or is included with Plus. This is local and has not been published.
 - On the outstanding issues branch the difficulty table fits at 320 px and above, without reducing
   the 11 px text. Checked in a browser, not on a phone.
 - Two old checks fail by chance in whole runs: 'median lifespan is plausible on Normal (60-90)' and
