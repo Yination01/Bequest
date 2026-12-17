@@ -10197,10 +10197,6 @@ function showDeath(){
     findEgg('curse');
   /* RARE: a child with your exact name */
   if(anyOf('child').some(k=>k.name===S.name)&&!hasEgg('samename'))findEgg('samename');
-  if(!isPlus()&&META.lives>3){
-    META.adsSeen++; saveMeta();
-    push({type:'AD'}); drain();
-  }
   DEATH_STATS=false;
   /* settle the estate exactly once: renderDeath() runs again on every toggle
      and an estate that reshuffled itself as you read would be a lie */
@@ -10275,7 +10271,7 @@ function renderDeath(){
     })()}
     <div class="row">
       ${(!S.usedSecondChance)?`<button class="btn" onclick="secondChance()">
-        ${isPlus()?'Second Chance':'Watch an ad for a Second Chance'}</button>`:''}
+        Second Chance</button>`:''}
       <button class="btn" onclick="toTitle()">New life</button>
     </div></div>`;
 }
@@ -10483,12 +10479,6 @@ function showPopup(p){
       <div class="choices"><button class="choice ok" onclick="closePopup();setTab('more');setMore('plus')">
         <span>See what Plus includes</span><i>\u203a</i></button>
         <button class="choice" onclick="closePopup()"><span>Not now</span><i>\u203a</i></button></div></div>`;
-  } else if(p.type==='AD'){
-    el.innerHTML=`<div class="sheet"><div class="phead"><span class="ptag">Advertisement</span></div>
-      <div class="adbox"><div class="adlabel">AD</div>
-      <div class="hsub dim">A short ad would play here between lives.</div></div>
-      <div class="choices"><button class="choice ok" onclick="closePopup()"><span>Continue</span><i>\u203a</i></button>
-        <button class="choice" onclick="closePopup();setTab('more');setMore('plus')"><span>Remove ads with Plus</span><i>\u203a</i></button></div></div>`;
   } else if(p.type==='ACH'){
     const a=p.ach;
     el.innerHTML=`<div class="sheet ach-pop"><div class="phead"><span class="ptag">Achievement unlocked</span></div>

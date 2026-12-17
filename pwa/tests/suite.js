@@ -23,7 +23,7 @@ const SRC = FILES.map(f => fs.readFileSync(path.join(DIR,f),'utf8')).join('\n');
 
 const HARNESS = `
 let LASTPOP=null, FIRED=[], AUTOCHOICE=null, AUTOCONFIRM=null, AUTOPLEA=null, AUTOCOUNSEL=null;
-const realShowPopup = showPopup;
+const realShowPopup = showPopup, realShowDeath = showDeath;
 showPopup=function(p){
   LASTPOP=p;
   if(p.type==='A'){ FIRED.push(p.ev.id);
@@ -56,7 +56,7 @@ module.exports={
     get CREATE(){return CREATE}, set CREATE(v){CREATE=v},
     get LASTPOP(){return LASTPOP}, set LASTPOP(v){LASTPOP=v},
     get FIRED(){return FIRED}, set FIRED(v){FIRED=v},
-    realShowPopup, get showPopup(){return showPopup}, set showPopup(v){showPopup=v},
+    realShowPopup, realShowDeath, get showPopup(){return showPopup}, set showPopup(v){showPopup=v},
     set AUTOCHOICE(v){AUTOCHOICE=v}, set AUTOCONFIRM(v){AUTOCONFIRM=v},
     set AUTOPLEA(v){AUTOPLEA=v}, set AUTOCOUNSEL(v){AUTOCOUNSEL=v} }
 };`;
@@ -4576,6 +4576,29 @@ t('sound volume scales logarithmically and has preview chime', () => {
 
 /* ================= 4r. THE DECEMBER 2026 LIST ================= */
 section('4r. The December 2026 list');
+
+t('death offers a free second chance without pretending to show ads', () => {
+  const get = global.document.getElementById, oldShow = G.showPopup, els = {};
+  const oldMeta = JSON.stringify(G.META), store = Object.assign({}, localStorage._d);
+  global.document.getElementById = id => els[id] || (els[id] = stub());
+  let fakeAds = 0;
+  G.showPopup = p => { if (p.type === 'AD') fakeAds++; };
+  try {
+    G.newGame({}); G.S.alive = false; G.S.usedSecondChance = false;
+    G.META.lives = 4; G.META.premium.plus = false; const before = G.META.adsSeen;
+    G.realShowDeath();
+    if (fakeAds || G.META.adsSeen !== before) return 'a pretend ad was shown or counted';
+    const html = els.modal.innerHTML;
+    const button = (html.match(/<button[^>]*onclick="secondChance\(\)"[^>]*>([\s\S]*?)<\/button>/) || [])[1] || '';
+    if (!button || /\bad\b|advert/i.test(button)) return 'the second chance is missing or falsely asks for an ad';
+    G.secondChance();
+    if (!G.S.alive || !G.S.usedSecondChance) return 'the free second chance did not restore the life';
+    return true;
+  } finally {
+    Object.assign(G.META, JSON.parse(oldMeta)); localStorage._d = store;
+    G.showPopup = oldShow; global.document.getElementById = get; G.QUEUE.length = 0;
+  }
+});
 
 t('a confirmation answer stays visible until dismissed', () => {
   const realGet = global.document.getElementById, oldShow = G.showPopup, els = {};

@@ -135,9 +135,9 @@ it down. The roadmap already expects 16+.
 
 ## Declarations
 
-- **Ads:** No. There is no ad network in the build. The "watch an ad"
-  Second Chance is a simulated placeholder that contacts nothing. If a real
-  network is added, this answer and `PRIVACY.md` both change.
+- **Ads:** No. There is no ad network in the build. Second Chance is free
+  and no ad is shown. If a real network is added, this answer and
+  `PRIVACY.md` both change.
 - **In-app purchases:** No, in this version. The prices are listed as coming soon and are not controls.
 - **Data safety:** see `PLAY_DATA_SAFETY.md`.
 - **News app:** No. **Government app:** No. **COVID app:** No.

@@ -78,7 +78,7 @@ delete all of them, under More, Problem reports.
 ## 6. Payments and ads
 
 In this version Bequest Plus cannot be bought: its prices are listed and
-marked as coming soon. The optional ad for a Second Chance is **simulated**.
+marked as coming soon. Second Chance is free and no ad is shown.
 No payment is taken, no card details are handled, and no ad network is
 contacted. When real billing is added this policy will be rewritten before
 the version ships.

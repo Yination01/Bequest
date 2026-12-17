@@ -797,8 +797,8 @@ Open after this list:
   written. The first build proves or disproves it.
 - With a sum of a million or more on a 320 px phone the job and the sum stand side by side without a
   gap, as before the list. `money()` prints every digit.
-- With more than three lives a free player sees "Advertisement: A short ad would play here between
-  lives", and the death page says "Watch an ad for a Second Chance". Both are simulated.
+- The pretend advertisement between lives was removed. Second Chance is free, with no ad, on the
+  owner's word. This is on the outstanding issues branch and has not been published.
 - The difficulty table on New life (`.cmp`) cuts "BRUTAL" under 412 px.
 - Two old checks fail by chance in whole runs: 'median lifespan is plausible on Normal (60-90)' and
   'a whole life no longer banks its salary by default' (3 of 300 runs alone, on `main` too).
