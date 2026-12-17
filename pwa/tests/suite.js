@@ -4577,6 +4577,21 @@ t('sound volume scales logarithmically and has preview chime', () => {
 /* ================= 4r. THE DECEMBER 2026 LIST ================= */
 section('4r. The December 2026 list');
 
+t('the Plus feature list marks cloud sync as not available yet', () => {
+  const old = G.META.premium.plus;
+  try {
+    for (const on of [false, true]) {
+      G.META.premium.plus = on;
+      const html = G.viewPlus();
+      const row = (html.match(/<div class="tick [^"]*">[^<]*cloud[^<]*<\/div>/i) || [])[0] || '';
+      if (!row || !/coming|not.*available|not.*ready/i.test(row)) return 'cloud sync is not marked as unavailable on the feature row';
+      if (!/class="tick locked"/.test(row)) return 'cloud sync looks active before it is available';
+      if (!/save slots/i.test(html)) return 'the save slots feature disappeared';
+    }
+    return true;
+  } finally { G.META.premium.plus = old; }
+});
+
 t('the comparison table fits small phones without shrinking text', () => {
   const css = fs.readFileSync(path.join(DIR, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
   const narrow = (css.match(/@media\s*\(max-width:\s*420px\)\s*\{([\s\S]*?)\n\}/) || [])[1] || '';

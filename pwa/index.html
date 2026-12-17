@@ -12633,7 +12633,7 @@ function viewPlus(){
     'Local backup to a file','Completely offline','One Second Chance per life'];
   const PLUS=['No advertisements, ever','Fate Control \u2014 adjust your own stats',
     'Rewind \u2014 undo the year you just lived','Custom difficulty with all twelve sliders',
-    'Three save slots and cloud sync','A 10% Legacy Point bonus','Early access to new event packs'];
+    'Three save slots','A 10% Legacy Point bonus','Early access to new event packs'];
   return `<div class="card plushero ${on?'on':''}">
     <div class="ct">Bequest Plus</div>
     <div class="ph">${on?'You have Plus':'Support the game, keep it fair'}</div>
@@ -12651,7 +12651,8 @@ function viewPlus(){
   <div class="card"><div class="ct">Free forever</div>
     ${FREE.map(x=>`<div class="tick free">\u2713 ${x}</div>`).join('')}</div>
   <div class="card"><div class="ct">Included with Plus</div>
-    ${PLUS.map(x=>`<div class="tick ${on?'free':'locked'}">${on?'\u2713':'\u25cb'} ${x}</div>`).join('')}</div>
+    ${PLUS.map(x=>`<div class="tick ${on?'free':'locked'}">${on?'\u2713':'\u25cb'} ${x}</div>`).join('')}
+    <div class="tick locked">\u25cb Cloud sync (coming soon)</div></div>
   <div class="card"><div class="ct">Our promise</div>
     <div class="hsub">No content is ever locked behind payment. No energy timers. No loot boxes.
       Nothing you can buy makes your character better at living. If your subscription lapses,
